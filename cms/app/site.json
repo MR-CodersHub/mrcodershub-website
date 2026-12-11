@@ -1,0 +1,120 @@
+{
+ "build_steps": [
+  [
+   "Discover",
+   "We learn your business, users and goals, and agree the scope."
+  ],
+  [
+   "Design",
+   "Page layouts and screens, reviewed with you before we code."
+  ],
+  [
+   "Build &amp; test",
+   "Clean code, tested on phones and browsers, built for speed and SEO."
+  ],
+  [
+   "Launch &amp; support",
+   "We go live, set up tracking and stay on for fixes and updates."
+  ]
+ ],
+ "grow_steps": [
+  [
+   "Audit",
+   "We review your website, Google presence, social pages and competitors."
+  ],
+  [
+   "Strategy",
+   "A clear plan of channels, keywords, content and budget."
+  ],
+  [
+   "Execution",
+   "We create, publish and run the work."
+  ],
+  [
+   "Optimisation",
+   "Monthly reports, and more effort on what brings results."
+  ]
+ ],
+ "static_pages": [
+  {
+   "path": "about.html",
+   "priority": "0.6"
+  },
+  {
+   "path": "blog.html",
+   "priority": "0.8"
+  },
+  {
+   "path": "careers.html",
+   "priority": "0.8"
+  },
+  {
+   "path": "contact.html",
+   "priority": "0.8"
+  },
+  {
+   "path": "",
+   "priority": "1.0"
+  },
+  {
+   "path": "industries.html",
+   "priority": "0.7"
+  },
+  {
+   "path": "internship-in-chennai.html",
+   "priority": "0.9"
+  },
+  {
+   "path": "portfolio.html",
+   "priority": "0.8"
+  },
+  {
+   "path": "pricing.html",
+   "priority": "0.8"
+  },
+  {
+   "path": "privacy-policy.html",
+   "priority": "0.3"
+  },
+  {
+   "path": "services.html",
+   "priority": "0.9"
+  },
+  {
+   "path": "student-projects-chennai.html",
+   "priority": "0.6"
+  },
+  {
+   "path": "terms.html",
+   "priority": "0.3"
+  }
+ ],
+ "org": {
+  "@type": "ProfessionalService",
+  "@id": "https://mrcodershub.com/#org",
+  "name": "MR Coders Hub",
+  "url": "https://mrcodershub.com/",
+  "logo": "https://mrcodershub.com/assets/logo-full.jpg",
+  "image": "https://mrcodershub.com/assets/logo-full.jpg",
+  "telephone": "+91-93607-39559",
+  "email": "info@mrcodershub.com",
+  "description": "Digital agency in Chennai building websites, apps and custom software, with support, social media marketing, SEO, AEO, GEO and ad campaigns. Also runs internships and student projects.",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "9th Street, Kamaraj Nagar",
+   "addressLocality": "Avadi, Chennai",
+   "addressRegion": "Tamil Nadu",
+   "postalCode": "600071",
+   "addressCountry": "IN"
+  },
+  "areaServed": {
+   "@type": "City",
+   "name": "Chennai"
+  },
+  "sameAs": [
+   "https://www.instagram.com/mr__coders__hub",
+   "https://www.linkedin.com/company/mr-coders-hub",
+   "https://github.com/MR-CodersHub"
+  ]
+ }
+}

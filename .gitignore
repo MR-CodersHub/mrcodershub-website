@@ -1,0 +1,8 @@
+.DS_Store
+cms/config/config.php
+cms/app/install.lock
+cms/app/cache/*
+cms/app/logs/*.log
+cms/uploads/*
+!cms/uploads/.htaccess
+*.sqlite

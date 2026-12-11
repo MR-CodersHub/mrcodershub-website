@@ -1,0 +1,75 @@
+# MR Coders Hub — Apache rules for cPanel (copied to public_html/.htaccess)
+Options -Indexes -MultiViews
+DirectoryIndex index.html index.php
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Always use HTTPS and the bare domain
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# Private folders are never served
+RewriteRule ^(app|config|tools)(/|$) - [F,L]
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+RewriteRule \.(sql|json\.bak|log|lock|md|sh|py)$ - [F,L,NC]
+
+# Old addresses from the previous website
+RewriteRule ^booking\.html$ /internship-in-chennai.html [R=301,L]
+RewriteRule ^category2\.html$ /services.html [R=301,L]
+RewriteRule ^category3\.html$ /web-development-chennai.html [R=301,L]
+RewriteRule ^(college-projects|category4)\.html$ /student-projects-chennai.html [R=301,L]
+RewriteRule ^(projects|case-studies)\.html$ /portfolio.html [R=301,L]
+
+# Admin dashboard
+RewriteRule ^admin$ /admin/ [R=301,L]
+
+# Live sitemap and Google Search Console file verification
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^(google[a-z0-9]+\.html)$ gsc.php?f=$1 [L]
+
+# Fixed pages are served through page.php so SEO saved in the dashboard is applied
+RewriteRule ^$ page.php?f=index.html [L,QSA]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^([a-z0-9-]+\.html)$ page.php?f=$1 [L,QSA]
+
+# Blog posts and service pages come from the CMS (same addresses as before)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^blog/([a-z0-9-]+)\.html$ render.php?type=blog&slug=$1 [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([a-z0-9-]+)\.html$ render.php?type=service&slug=$1 [L,QSA]
+</IfModule>
+
+ErrorDocument 404 /render.php?type=404
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+<FilesMatch "\.(webp|jpe?g|png|gif|woff2?|ico)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(css|js)$">
+Header set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+</FilesMatch>
+<FilesMatch "\.html$">
+Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml application/xml
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType image/webp .webp
+AddType application/manifest+json .webmanifest
+AddType font/woff .woff
+</IfModule>

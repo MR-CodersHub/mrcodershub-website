@@ -1,0 +1,984 @@
+{
+ "clients": [
+  {
+   "key": "sivam",
+   "name": "Sivam iTech",
+   "description": "Business website",
+   "website_url": "https://sivamitech.com",
+   "logo": ""
+  },
+  {
+   "key": "bushra",
+   "name": "Bushra Matriculation School",
+   "description": "School website",
+   "website_url": "https://bushraedu.com",
+   "logo": ""
+  },
+  {
+   "key": "jet",
+   "name": "Jet Cabs",
+   "description": "Cab booking website",
+   "website_url": "https://jetcabs.in",
+   "logo": ""
+  },
+  {
+   "key": "natch",
+   "name": "Natchathra Foods",
+   "description": "Website and social media management",
+   "website_url": "https://natchathra.in",
+   "logo": ""
+  },
+  {
+   "key": "agilan",
+   "name": "Agilan Keyboardist Academy",
+   "description": "Website and social media",
+   "website_url": "https://keyboardistacadamy.in",
+   "logo": ""
+  },
+  {
+   "key": "vmm",
+   "name": "V.M.M Traders",
+   "description": "E-commerce mobile app",
+   "website_url": "https://vm-traders.vercel.app",
+   "logo": ""
+  },
+  {
+   "key": "crave",
+   "name": "Cravefinity",
+   "description": "Branding and social media consulting",
+   "website_url": "",
+   "logo": ""
+  }
+ ],
+ "services": [
+  {
+   "slug": "web-development-chennai",
+   "title": "Website development",
+   "category": "Build",
+   "icon": "web",
+   "description": "Fast, mobile-first business websites, e-commerce stores and landing pages, ready for SEO.",
+   "headline": "Website development in Chennai that turns visitors into customers",
+   "intro": "Modern, fast websites for Chennai businesses, schools and startups, built ready for Google from day one.",
+   "highlights": [
+    {
+     "label": "Built for",
+     "value": "Businesses, schools, academies, startups"
+    },
+    {
+     "label": "Includes",
+     "value": "Mobile design, speed, SEO setup"
+    },
+    {
+     "label": "Also",
+     "value": "E-commerce and landing pages"
+    }
+   ],
+   "result": null,
+   "features": [
+    {
+     "title": "Business websites",
+     "text": "A clear, modern site that explains what you do and makes it easy to call or WhatsApp you."
+    },
+    {
+     "title": "E-commerce stores",
+     "text": "Online stores to show products, take orders and grow sales."
+    },
+    {
+     "title": "School and academy sites",
+     "text": "Admissions, courses and contact pages that parents can use on their phones."
+    },
+    {
+     "title": "Landing pages",
+     "text": "Focused pages for ads and campaigns, built to turn clicks into enquiries."
+    },
+    {
+     "title": "SEO-ready from day one",
+     "text": "Proper headings, titles, schema, sitemap and fast loading so Google can rank you."
+    },
+    {
+     "title": "Redesigns",
+     "text": "We rebuild slow or outdated websites and keep the pages that already rank."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Will my website work well on mobile?",
+     "a": "Yes. Every site we build is designed mobile-first, since most of your visitors will come from phones."
+    },
+    {
+     "q": "Is the website ready for SEO?",
+     "a": "Yes. We set up page titles, headings, schema markup, a sitemap and Google Search Console as part of the build."
+    },
+    {
+     "q": "Can you redesign my existing website?",
+     "a": "Yes. We review what you have, keep what is working, and rebuild the rest."
+    }
+   ],
+   "form_options": [
+    "New business website",
+    "Website redesign",
+    "E-commerce store",
+    "Landing page"
+   ],
+   "client_keys": [
+    "sivam",
+    "bushra",
+    "jet",
+    "natch",
+    "agilan"
+   ],
+   "seo_title": "Website Development Company in Chennai | MR Coders Hub",
+   "meta_description": "Fast, mobile-first, SEO-ready business websites, e-commerce stores and landing pages from our team in Avadi, Chennai."
+  },
+  {
+   "slug": "app-development-chennai",
+   "title": "Web & mobile apps",
+   "category": "Build",
+   "icon": "app",
+   "description": "Web applications, portals, dashboards and mobile apps built around how your business works.",
+   "headline": "Web and mobile app development in Chennai",
+   "intro": "Apps your customers enjoy using and your team can rely on, from booking systems to e-commerce apps.",
+   "highlights": [
+    {
+     "label": "Builds",
+     "value": "Web apps, portals, mobile apps"
+    },
+    {
+     "label": "Recent",
+     "value": "E-commerce app for V.M.M Traders"
+    },
+    {
+     "label": "After launch",
+     "value": "Support and new features"
+    }
+   ],
+   "result": null,
+   "features": [
+    {
+     "title": "Custom web applications",
+     "text": "Portals, booking systems and internal tools that run in the browser."
+    },
+    {
+     "title": "Mobile apps",
+     "text": "Apps for selling, booking and serving customers on their phones."
+    },
+    {
+     "title": "E-commerce apps",
+     "text": "Product catalogues, carts and order management in one app."
+    },
+    {
+     "title": "Admin panels and dashboards",
+     "text": "Simple screens for your team to manage orders, users and content."
+    },
+    {
+     "title": "APIs and integrations",
+     "text": "Connect your app to payment gateways, WhatsApp, email and other tools you use."
+    },
+    {
+     "title": "Ongoing improvement",
+     "text": "New features and fixes based on how real users use the app."
+    }
+   ],
+   "faq": [
+    {
+     "q": "How do we start an app project?",
+     "a": "We begin with a discovery call to understand your users and features, then share a scope, timeline and quote."
+    },
+    {
+     "q": "Do you support the app after launch?",
+     "a": "Yes. We offer support and maintenance plans for fixes, updates and new features."
+    },
+    {
+     "q": "Can you take over an app someone else built?",
+     "a": "Often, yes. We review the code first and tell you honestly what can be improved."
+    }
+   ],
+   "form_options": [
+    "Web application",
+    "Mobile app",
+    "E-commerce app",
+    "Not sure yet"
+   ],
+   "client_keys": [
+    "vmm"
+   ],
+   "seo_title": "Web & Mobile App Development in Chennai | MR Coders Hub",
+   "meta_description": "Customer portals, booking systems, dashboards and e-commerce apps, built and supported by MR Coders Hub in Chennai."
+  },
+  {
+   "slug": "custom-software-development-chennai",
+   "title": "Custom software",
+   "category": "Build",
+   "icon": "soft",
+   "description": "CRM, billing, lead capture, booking and reporting tools that automate your work.",
+   "headline": "Custom software built around the way your business works",
+   "intro": "Replace spreadsheets and manual follow-ups with software that fits your process, not the other way round.",
+   "highlights": [],
+   "result": {
+    "label": "Service business · Automation",
+    "value": "45%",
+    "text": "Lower cost and better leads after we automated lead capture and fixed the funnel."
+   },
+   "features": [
+    {
+     "title": "Workflow automation",
+     "text": "Automate repetitive tasks like lead capture, follow-ups and reminders."
+    },
+    {
+     "title": "CRM and lead management",
+     "text": "Track every enquiry from first contact to closed deal."
+    },
+    {
+     "title": "Billing and inventory",
+     "text": "Invoices, stock and orders in one place your team can use."
+    },
+    {
+     "title": "Booking and scheduling",
+     "text": "Appointments, slots and confirmations handled automatically."
+    },
+    {
+     "title": "Reports and dashboards",
+     "text": "See sales, leads and performance at a glance."
+    },
+    {
+     "title": "Integrations",
+     "text": "Connect with WhatsApp, email, payment gateways and the tools you already use."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Why custom software instead of a ready-made tool?",
+     "a": "Ready-made tools force you to change how you work. Custom software follows your process and grows with you."
+    },
+    {
+     "q": "Can you automate our lead follow-up?",
+     "a": "Yes. For one service business, automating lead capture cut costs by 45% and improved lead quality."
+    },
+    {
+     "q": "Who owns the software?",
+     "a": "Talk to us about ownership and licensing during scoping, and we will put it in writing in your quote."
+    }
+   ],
+   "form_options": [
+    "Workflow automation",
+    "CRM / lead management",
+    "Billing or inventory",
+    "Something else"
+   ],
+   "client_keys": [],
+   "seo_title": "Custom Software Development in Chennai | MR Coders Hub",
+   "meta_description": "CRM, lead management, billing, booking and workflow automation built around your business by MR Coders Hub, Chennai."
+  },
+  {
+   "slug": "website-maintenance-support",
+   "title": "Support & maintenance",
+   "category": "Build",
+   "icon": "support",
+   "description": "Updates, fixes, backups, security and content changes so everything keeps running.",
+   "headline": "Website and app support you can call when you need it",
+   "intro": "Keep your website and apps fast, secure and up to date, with a local team you can actually reach.",
+   "highlights": [
+    {
+     "label": "Covers",
+     "value": "Websites, web apps, mobile apps"
+    },
+    {
+     "label": "Contact",
+     "value": "Phone and WhatsApp"
+    },
+    {
+     "label": "Based in",
+     "value": "Avadi, Chennai"
+    }
+   ],
+   "result": null,
+   "features": [
+    {
+     "title": "Updates and bug fixes",
+     "text": "We fix what breaks and keep software and plugins up to date."
+    },
+    {
+     "title": "Security and backups",
+     "text": "Regular backups and security checks so you can recover quickly."
+    },
+    {
+     "title": "Speed and uptime checks",
+     "text": "We keep an eye on loading speed and whether your site is online."
+    },
+    {
+     "title": "Content changes",
+     "text": "New pages, prices, photos and offers, updated for you."
+    },
+    {
+     "title": "Domain and hosting help",
+     "text": "Renewals, DNS and hosting issues handled without the headache."
+    },
+    {
+     "title": "Monthly health report",
+     "text": "A short report on what we checked, fixed and recommend."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Can you support a website another company built?",
+     "a": "Usually, yes. We review it first and tell you what needs fixing before we take it on."
+    },
+    {
+     "q": "How do I request a change?",
+     "a": "Call or WhatsApp us with what you need, and we confirm the work and timing."
+    },
+    {
+     "q": "Is support only for websites?",
+     "a": "No. We also support web apps and mobile apps."
+    }
+   ],
+   "form_options": [
+    "Website support",
+    "App support",
+    "One-time fix",
+    "Not sure yet"
+   ],
+   "client_keys": [],
+   "seo_title": "Website Maintenance & Support in Chennai | MR Coders Hub",
+   "meta_description": "Website and app updates, bug fixes, backups, security, speed checks and content changes from a local Chennai team."
+  },
+  {
+   "slug": "digital-marketing-chennai",
+   "title": "Digital marketing",
+   "category": "Grow",
+   "icon": "dm",
+   "description": "One plan across social media, SEO, AI search and ads, measured by the leads it brings.",
+   "headline": "Digital marketing in Chennai that turns attention into leads",
+   "intro": "Social media, SEO, AI search and ads run by one team, with every rupee measured by the enquiries it brings.",
+   "highlights": [],
+   "result": {
+    "label": "Service business · Automation",
+    "value": "45%",
+    "text": "Lower cost and better leads after we automated lead capture and fixed the funnel."
+   },
+   "features": [
+    {
+     "title": "Social media marketing",
+     "text": "Content, reels and page management for Instagram, Facebook and LinkedIn."
+    },
+    {
+     "title": "SEO and local SEO",
+     "text": "Rank on Google and Google Maps for the searches your customers make."
+    },
+    {
+     "title": "AEO and GEO",
+     "text": "Get your business into AI answers on Google, ChatGPT, Gemini and Perplexity."
+    },
+    {
+     "title": "Ads and campaigns",
+     "text": "Google, Meta and YouTube campaigns built around leads and sales."
+    },
+    {
+     "title": "Content and branding",
+     "text": "Brand identity, posts and copy that sound like you."
+    },
+    {
+     "title": "Analytics and reporting",
+     "text": "Monthly reports in plain language: what you spent, what came in, what is next."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which channels should my business use?",
+     "a": "It depends on where your customers spend time. We start with an audit and recommend the channels most likely to bring leads."
+    },
+    {
+     "q": "Do I need a website before running ads?",
+     "a": "It helps, because ads work best when they lead to a fast page built to convert. We can build one if you need it."
+    },
+    {
+     "q": "How do you report results?",
+     "a": "Every month you get a plain-language report on reach, leads, costs and what we will change next."
+    }
+   ],
+   "form_options": [
+    "Full digital marketing",
+    "Social media marketing",
+    "SEO / AEO / GEO",
+    "Ads and campaigns"
+   ],
+   "client_keys": [
+    "natch",
+    "crave",
+    "agilan"
+   ],
+   "seo_title": "Digital Marketing Agency in Chennai | MR Coders Hub",
+   "meta_description": "Social media, SEO, AEO, GEO, Google and Meta ads, measured by the leads they bring. Digital marketing from Avadi, Chennai."
+  },
+  {
+   "slug": "social-media-marketing-chennai",
+   "title": "Social media marketing",
+   "category": "Grow",
+   "icon": "smm",
+   "description": "Content calendars, posts, reels and page management for Instagram, Facebook and LinkedIn.",
+   "headline": "Social media marketing that makes Chennai customers stop scrolling",
+   "intro": "We plan, design and post content that builds your brand and brings enquiries, on the platforms your customers use.",
+   "highlights": [
+    {
+     "label": "Platforms",
+     "value": "Instagram, Facebook, LinkedIn"
+    },
+    {
+     "label": "Includes",
+     "value": "Content, design, posting, reports"
+    },
+    {
+     "label": "Clients",
+     "value": "Food, education, training and more"
+    }
+   ],
+   "result": null,
+   "features": [
+    {
+     "title": "Strategy and content calendar",
+     "text": "A monthly plan of posts, reels and campaigns tied to your goals."
+    },
+    {
+     "title": "Post and reel design",
+     "text": "On-brand creatives and short videos that people stop to watch."
+    },
+    {
+     "title": "Page management",
+     "text": "Posting, captions, hashtags and keeping your profiles complete."
+    },
+    {
+     "title": "Community replies",
+     "text": "Responding to comments and messages so no customer is ignored."
+    },
+    {
+     "title": "Branding",
+     "text": "Logo, colours and voice so every post looks like you."
+    },
+    {
+     "title": "Monthly insights",
+     "text": "What grew, what worked and what we will try next."
+    }
+   ],
+   "faq": [
+    {
+     "q": "How many posts will I get each month?",
+     "a": "We agree the number of posts and reels in your plan, based on your goals and budget."
+    },
+    {
+     "q": "Do you also run paid promotions?",
+     "a": "Yes. Our ads and campaigns service boosts your best content to the right audience."
+    },
+    {
+     "q": "Will I approve posts before they go live?",
+     "a": "Yes. We share the content calendar with you for approval before publishing."
+    }
+   ],
+   "form_options": [
+    "Social media management",
+    "Branding",
+    "Content and reels",
+    "Not sure yet"
+   ],
+   "client_keys": [
+    "natch",
+    "crave",
+    "agilan"
+   ],
+   "seo_title": "Social Media Marketing Agency in Chennai | MR Coders Hub",
+   "meta_description": "Content calendars, posts, reels, page management and branding for Instagram, Facebook and LinkedIn in Chennai."
+  },
+  {
+   "slug": "seo-services-chennai",
+   "title": "SEO & local SEO",
+   "category": "Grow",
+   "icon": "seo",
+   "description": "Rank on Google and Google Maps for the searches your customers type.",
+   "headline": "SEO services in Chennai that bring calls, not just clicks",
+   "intro": "We help Chennai businesses rank for the searches their customers type, show up on Google Maps, and turn that traffic into enquiries.",
+   "highlights": [],
+   "result": {
+    "label": "Local retail · SEO",
+    "value": "+210%",
+    "text": "Organic traffic for a Chennai retail business after we rebuilt its local search presence."
+   },
+   "features": [
+    {
+     "title": "Website SEO audit",
+     "text": "A clear list of what stops you ranking: speed, mobile issues, missing pages, broken links."
+    },
+    {
+     "title": "Keyword research",
+     "text": "The phrases people in Chennai and your locality actually search for."
+    },
+    {
+     "title": "On-page fixes",
+     "text": "Titles, headings, content, internal links and schema markup, done properly."
+    },
+    {
+     "title": "Google Business Profile",
+     "text": "A complete, optimised listing with photos, services, posts and a review plan."
+    },
+    {
+     "title": "Local citations",
+     "text": "Consistent listings on Justdial, Sulekha, IndiaMART and other directories."
+    },
+    {
+     "title": "Content and monthly reports",
+     "text": "Blog topics that bring visitors, plus reports from Search Console and Analytics."
+    }
+   ],
+   "faq": [
+    {
+     "q": "How long does SEO take to show results?",
+     "a": "Local listings and Google Maps visibility often improve within one to two months. Organic rankings usually build over three to six months."
+    },
+    {
+     "q": "Do you do local SEO for Google Maps?",
+     "a": "Yes. Google Business Profile optimisation, reviews and local citations are a core part of our service."
+    },
+    {
+     "q": "Can you guarantee a number one ranking?",
+     "a": "No honest agency can, because Google controls rankings. We commit to clear work, monthly reporting and steady improvement."
+    }
+   ],
+   "form_options": [
+    "SEO audit",
+    "Local SEO / Google Maps",
+    "Full SEO plan",
+    "Not sure yet"
+   ],
+   "client_keys": [],
+   "seo_title": "SEO Services in Chennai | Local SEO | MR Coders Hub",
+   "meta_description": "Rank on Google and Google Maps and get more calls. SEO and local SEO in Chennai, with +210% organic traffic for a local retailer."
+  },
+  {
+   "slug": "aeo-geo-services",
+   "title": "AEO & GEO",
+   "category": "Grow",
+   "icon": "ai",
+   "description": "Get into AI answers on Google AI Overviews, ChatGPT, Gemini and Perplexity.",
+   "headline": "AEO and GEO: get your business into AI answers",
+   "intro": "More customers now ask Google's AI Overviews, ChatGPT, Gemini and Perplexity instead of scrolling through links. We help those answers include you.",
+   "highlights": [
+    {
+     "label": "SEO",
+     "value": "Ranks your pages in search results"
+    },
+    {
+     "label": "AEO",
+     "value": "Makes you the direct answer to a question"
+    },
+    {
+     "label": "GEO",
+     "value": "Gets AI assistants to mention and cite you"
+    }
+   ],
+   "result": null,
+   "features": [
+    {
+     "title": "AI visibility audit",
+     "text": "We check how AI tools currently describe your business and your competitors."
+    },
+    {
+     "title": "Question research",
+     "text": "The real questions your customers ask, in their own words."
+    },
+    {
+     "title": "Answer-first content",
+     "text": "Clear FAQ and how-to content that AI tools and featured snippets can quote."
+    },
+    {
+     "title": "Structured data",
+     "text": "FAQ, Organization and LocalBusiness schema so machines understand who you are."
+    },
+    {
+     "title": "Brand and entity consistency",
+     "text": "The same accurate details across your website, Google profile and directories."
+    },
+    {
+     "title": "Mentions and reviews",
+     "text": "More trusted mentions and reviews, which AI tools rely on to recommend businesses."
+    }
+   ],
+   "faq": [
+    {
+     "q": "What is the difference between SEO, AEO and GEO?",
+     "a": "SEO helps your pages rank in search results. AEO (answer engine optimisation) makes your content the direct answer to a question, like a featured snippet or voice answer. GEO (generative engine optimisation) helps AI assistants like ChatGPT, Gemini and Google AI Overviews mention and cite your business."
+    },
+    {
+     "q": "Do I still need SEO?",
+     "a": "Yes. AI tools lean on well-ranked, well-structured websites, so good SEO is the foundation for AEO and GEO."
+    },
+    {
+     "q": "Can you guarantee ChatGPT will recommend us?",
+     "a": "No one can guarantee what an AI tool says. We improve the signals these tools use and track how your visibility changes each month."
+    }
+   ],
+   "form_options": [
+    "AI visibility audit",
+    "AEO / GEO plan",
+    "SEO + AEO + GEO",
+    "Not sure yet"
+   ],
+   "client_keys": [],
+   "seo_title": "AEO & GEO Services in Chennai | MR Coders Hub",
+   "meta_description": "Get your business into Google AI Overviews, featured snippets, ChatGPT, Gemini and Perplexity answers with AEO and GEO."
+  },
+  {
+   "slug": "google-meta-ads-chennai",
+   "title": "Ads & campaigns",
+   "category": "Grow",
+   "icon": "ads",
+   "description": "Google, Meta and YouTube campaigns planned, run and optimised for leads.",
+   "headline": "Ads and campaigns that bring leads, not just likes",
+   "intro": "We plan, launch and optimise Google, Meta and YouTube campaigns, and track every enquiry back to the ad that brought it.",
+   "highlights": [
+    {
+     "label": "Platforms",
+     "value": "Google, Instagram, Facebook, YouTube"
+    },
+    {
+     "label": "Focus",
+     "value": "Leads, calls and sales"
+    },
+    {
+     "label": "Reporting",
+     "value": "Monthly, in plain language"
+    }
+   ],
+   "result": null,
+   "features": [
+    {
+     "title": "Google Search ads",
+     "text": "Show up at the top when people search for what you sell."
+    },
+    {
+     "title": "Instagram and Facebook ads",
+     "text": "Reach the right Chennai audience by age, area and interest."
+    },
+    {
+     "title": "YouTube ads",
+     "text": "Video campaigns that build awareness and recall."
+    },
+    {
+     "title": "Lead generation campaigns",
+     "text": "Lead forms and WhatsApp campaigns that fill your sales pipeline."
+    },
+    {
+     "title": "Landing pages and tracking",
+     "text": "Fast pages and conversion tracking so we know what works."
+    },
+    {
+     "title": "Ongoing optimisation",
+     "text": "Regular tuning of targeting, creatives and budgets."
+    }
+   ],
+   "faq": [
+    {
+     "q": "How much budget do I need?",
+     "a": "It depends on your goals and competition. After the audit we recommend a test budget, then scale what works."
+    },
+    {
+     "q": "How soon will I see results?",
+     "a": "Ads can bring enquiries within days of launch. The first few weeks are used to learn and optimise."
+    },
+    {
+     "q": "Do you create the ad designs and videos?",
+     "a": "Yes. Creatives, copy, targeting and landing pages are part of the service."
+    }
+   ],
+   "form_options": [
+    "Google Ads",
+    "Instagram / Facebook ads",
+    "YouTube ads",
+    "Full campaign"
+   ],
+   "client_keys": [],
+   "seo_title": "Google & Meta Ads Agency in Chennai | MR Coders Hub",
+   "meta_description": "Google Ads, Instagram and Facebook ads and YouTube campaigns with targeting, creatives, landing pages and monthly reports."
+  }
+ ],
+ "projects": [
+  {
+   "name": "Sivam iTech",
+   "slug": "sivam-itech",
+   "category": "Engineering · Website",
+   "description": "A clean, modern business website.",
+   "thumbnail": "assets/portfolio/sivamitech.webp",
+   "project_url": "https://sivamitech.com",
+   "client_name": "Sivam iTech",
+   "technologies": [],
+   "gallery": [],
+   "featured": 1
+  },
+  {
+   "name": "Bushra Matriculation School",
+   "slug": "bushra-matriculation-school",
+   "category": "Education · Website",
+   "description": "A responsive, creative school website for parents and students.",
+   "thumbnail": "assets/portfolio/bushraedu.webp",
+   "project_url": "https://bushraedu.com",
+   "client_name": "Bushra Matriculation School",
+   "technologies": [],
+   "gallery": [],
+   "featured": 1
+  },
+  {
+   "name": "Jet Cabs",
+   "slug": "jet-cabs",
+   "category": "Transport · Website",
+   "description": "A user-friendly cab service website.",
+   "thumbnail": "assets/portfolio/jetcabs.webp",
+   "project_url": "https://jetcabs.in",
+   "client_name": "Jet Cabs",
+   "technologies": [],
+   "gallery": [],
+   "featured": 1
+  },
+  {
+   "name": "Natchathra Foods",
+   "slug": "natchathra-foods",
+   "category": "Food brand · Website + social media",
+   "description": "Website and ongoing social media management.",
+   "thumbnail": "assets/portfolio/natchathra.webp",
+   "project_url": "https://natchathra.in",
+   "client_name": "Natchathra Foods",
+   "technologies": [],
+   "gallery": [],
+   "featured": 0
+  },
+  {
+   "name": "Agilan Keyboardist Academy",
+   "slug": "agilan-keyboardist-academy",
+   "category": "Music academy · Website + social media",
+   "description": "Website and social media support for a music academy.",
+   "thumbnail": "assets/portfolio/keyboardist.webp",
+   "project_url": "https://keyboardistacadamy.in",
+   "client_name": "Agilan Keyboardist Academy",
+   "technologies": [],
+   "gallery": [],
+   "featured": 0
+  },
+  {
+   "name": "V.M.M Traders",
+   "slug": "v-m-m-traders",
+   "category": "Retail · Mobile app",
+   "description": "An e-commerce mobile app for browsing and ordering products.",
+   "thumbnail": "",
+   "project_url": "https://vm-traders.vercel.app",
+   "client_name": "V.M.M Traders",
+   "technologies": [],
+   "gallery": [],
+   "featured": 0
+  },
+  {
+   "name": "Cravefinity",
+   "slug": "cravefinity",
+   "category": "Food brand · Branding + social media",
+   "description": "Branding and social media consulting for a new food brand.",
+   "thumbnail": "",
+   "project_url": "",
+   "client_name": "Cravefinity",
+   "technologies": [],
+   "gallery": [],
+   "featured": 0
+  }
+ ],
+ "blogs": [
+  {
+   "slug": "local-seo-checklist-chennai",
+   "title": "Local SEO checklist for Chennai small businesses",
+   "author": "MR Coders Hub",
+   "category": "Local SEO",
+   "excerpt": "When someone in Avadi, Anna Nagar or Velachery searches \"near me\", Google shows three businesses on a map before any website. This checklist is how you get into those three.",
+   "content": "<h2>1. Claim and verify your Google Business Profile</h2>\n<p>Search your business name on Google. If a profile exists, claim it. If not, create one at business.google.com and complete the verification. Nothing else on this list matters as much.</p>\n\n<h2>2. Fill in every field</h2>\n<ul>\n<li>Choose the most specific primary category, then add secondary ones.</li>\n<li>Add your services with short descriptions.</li>\n<li>Set accurate opening hours, including holidays like Pongal and Diwali.</li>\n<li>Write a description that says what you do and which areas of Chennai you serve.</li>\n</ul>\n\n<h2>3. Add real photos every month</h2>\n<p>Upload photos of your shop front, team, products and work. Profiles with fresh photos look active, and customers trust what they can see.</p>\n\n<h2>4. Ask every happy customer for a review</h2>\n<p>Reviews are one of the strongest local ranking signals. Create a short review link from your profile and send it on WhatsApp right after a job is done. Reply to every review, good or bad.</p>\n\n<h2>5. Keep your name, address and phone identical everywhere</h2>\n<p>Write your business name, address and phone number one way, then use exactly that everywhere: your website, Google, Facebook and directories. Small differences confuse Google.</p>\n\n<h2>6. List your business on Indian directories</h2>\n<p>Create or update listings on Justdial, Sulekha, IndiaMART (for B2B) and any directory specific to your industry. Use the same details from step 5.</p>\n\n<h2>7. Put your address and a map on your website</h2>\n<p>Show your full address and phone number in the footer of every page, and add a clear contact page with a Google Maps link.</p>\n\n<h2>8. Add LocalBusiness schema</h2>\n<p>Schema markup is a small piece of code that tells Google your business name, address, phone and hours in a format it reads directly. Ask your developer to add it to your home page.</p>\n\n<h2>9. Create a page for each main service</h2>\n<p>One page that lists everything ranks for nothing. A page called \"AC service in Avadi\" with real detail ranks far better than a single \"Our services\" section.</p>\n\n<h2>10. Mention the areas you serve</h2>\n<p>If you serve nearby areas like Ambattur, Poonamallee or Thirumullaivoyal, say so naturally on your service pages, and only where you really do serve them.</p>\n\n<h2>11. Post updates on your Google profile</h2>\n<p>Use Google Business Profile posts for offers, events and new work. It takes ten minutes a week and keeps your listing active.</p>\n\n<h2>12. Measure what is working</h2>\n<p>Check your profile's performance tab for calls, direction requests and website clicks. Connect Google Search Console to your website to see which searches bring visitors.</p>\n\n<div class=\"note\"><strong>Where to start this week:</strong> do steps 1 to 4. They take an afternoon and usually make the biggest difference to Google Maps visibility.</div>\n\n<h2>Want us to do it for you?</h2>\n<p>Our team handles local SEO for Chennai businesses, from Google Business Profile to directory listings and monthly reports. <a href=\"/seo-services-chennai.html\">See our SEO services</a> or <a href=\"/contact.html#consult\">book a free audit</a>.</p>",
+   "tags": [],
+   "seo_title": "Local SEO Checklist for Chennai Businesses | MR Coders Hub",
+   "meta_description": "A 12-step local SEO checklist for Chennai businesses: Google Business Profile, reviews, Justdial and Sulekha listings and more.",
+   "published_at": "2026-12-07 09:01:00"
+  },
+  {
+   "slug": "seo-vs-aeo-vs-geo",
+   "title": "SEO vs AEO vs GEO: what is the difference?",
+   "author": "MR Coders Hub",
+   "category": "AI search",
+   "excerpt": "Your customers no longer only type into Google and scroll. They ask questions, read the answer box, and increasingly ask AI assistants. Here is what each kind of optimisation does, and where a small business should start.",
+   "content": "<h2>SEO: ranking your pages</h2>\n<p>Search engine optimisation helps your website appear in the list of results when someone searches for what you sell, such as \"website design company in Avadi\". It covers a fast, mobile-friendly site, clear pages for each service, the right keywords, links from other sites and, for local businesses, a complete Google Business Profile.</p>\n\n<h2>AEO: becoming the direct answer</h2>\n<p>Answer engine optimisation aims to make your content the answer itself: the featured snippet at the top of Google, a \"People also ask\" result, or what a voice assistant reads out. Search engines pick content that answers a question clearly and quickly.</p>\n<ul>\n<li>Write pages around the real questions customers ask.</li>\n<li>Answer each question in the first two or three sentences, then add detail.</li>\n<li>Use FAQ sections and structured data (schema) so machines understand the questions and answers.</li>\n</ul>\n\n<h2>GEO: getting mentioned by AI assistants</h2>\n<p>Generative engine optimisation is about tools like Google AI Overviews, ChatGPT, Gemini and Perplexity. When someone asks \"which agency builds websites in Chennai?\", these tools write an answer and may mention or cite businesses. GEO improves the signals they rely on.</p>\n<ul>\n<li>Consistent business details everywhere: your website, Google Business Profile and directories.</li>\n<li>Clear \"about\" and service pages that state who you are, where you are and what you do.</li>\n<li>Reviews and mentions on trusted third-party sites.</li>\n<li>Helpful, original content that other sites want to reference.</li>\n</ul>\n\n<h2>Do you need all three?</h2>\n<p>Yes, but in order. SEO is the foundation, because AI tools and answer boxes lean on well-structured, well-ranked websites. AEO and GEO build on top of it. A practical starting plan:</p>\n<ol>\n<li>Fix your website basics and Google Business Profile (SEO).</li>\n<li>Add a clear FAQ to each service page and mark it up with schema (AEO).</li>\n<li>Make your business details consistent everywhere and collect reviews (GEO).</li>\n<li>Check monthly how Google and AI tools describe your business, and adjust.</li>\n</ol>\n\n<div class=\"note\"><strong>Honest note:</strong> nobody can guarantee what Google or an AI assistant will show. What you can control is how clear, consistent and trustworthy your information is.</div>\n\n<h2>Want help with SEO, AEO and GEO?</h2>\n<p>We help Chennai businesses get found on Google and in AI answers. <a href=\"/aeo-geo-services.html\">See our AEO and GEO service</a>, <a href=\"/seo-services-chennai.html\">our SEO service</a>, or <a href=\"/contact.html#consult\">book a free consultation</a>.</p>",
+   "tags": [],
+   "seo_title": "SEO vs AEO vs GEO Explained | MR Coders Hub Blog",
+   "meta_description": "What SEO, AEO and GEO mean, how they differ, and the simple steps a Chennai business can take to show up on Google and in AI answers.",
+   "published_at": "2026-12-07 09:03:00"
+  },
+  {
+   "slug": "small-business-website-checklist",
+   "title": "Small business website checklist: 10 things that bring enquiries",
+   "author": "MR Coders Hub",
+   "category": "Websites",
+   "excerpt": "A good-looking website is not enough. It has to load fast, explain what you do in seconds and make it easy to contact you. Use this checklist to review your own site.",
+   "content": "<h2>1. It works perfectly on phones</h2>\n<p>Most visitors arrive on a phone. Check that text is readable without zooming, buttons are easy to tap and nothing scrolls sideways.</p>\n\n<h2>2. It loads in a couple of seconds</h2>\n<p>Large photos are the usual cause of slow sites. Compress images, use modern formats like WebP, and avoid heavy sliders and plugins you do not need.</p>\n\n<h2>3. Visitors understand what you do immediately</h2>\n<p>Your main headline should say what you offer and where, in plain words. \"Cab booking in Chennai\" beats \"Welcome to our website\".</p>\n\n<h2>4. One page for each main service</h2>\n<p>Separate pages for each service help customers find what they need and help Google rank you for each search.</p>\n\n<h2>5. Contact is one tap away</h2>\n<p>Show your phone number, a WhatsApp button and a short enquiry form on every page. Many customers in India prefer WhatsApp to email.</p>\n\n<h2>6. Proof that you deliver</h2>\n<p>Show past work, client names, real reviews and results. Trust is what turns a visitor into an enquiry.</p>\n\n<h2>7. Your address and map are easy to find</h2>\n<p>Put your full address in the footer and link to Google Maps. Keep it identical to your Google Business Profile.</p>\n\n<h2>8. SEO basics are in place</h2>\n<ul>\n<li>A unique title and description for every page.</li>\n<li>Clear headings and descriptive image text.</li>\n<li>A sitemap submitted to Google Search Console.</li>\n<li>Schema markup for your business and FAQs.</li>\n</ul>\n\n<h2>9. You can measure it</h2>\n<p>Install Google Analytics and track the actions that matter, such as calls, WhatsApp clicks and form submissions. Otherwise you are guessing.</p>\n\n<h2>10. It is secure and kept up to date</h2>\n<p>Use HTTPS, keep software updated, take regular backups and remove anything you no longer use.</p>\n\n<div class=\"note\"><strong>Quick test:</strong> open your website on your phone, on mobile data, and try to contact yourself in under 30 seconds. If it is hard for you, it is harder for customers.</div>\n\n<h2>Want a website that ticks every box?</h2>\n<p>We build fast, mobile-first websites that are ready for SEO from day one. <a href=\"/web-development-chennai.html\">See website development</a> or <a href=\"/pricing.html\">get an instant estimate</a>.</p>",
+   "tags": [],
+   "seo_title": "Small Business Website Checklist | MR Coders Hub Blog",
+   "meta_description": "Ten things every small business website needs to turn visitors into calls and enquiries, from mobile speed to WhatsApp buttons and SEO basics.",
+   "published_at": "2026-12-07 09:02:00"
+  }
+ ],
+ "homepage": {
+  "hero": {
+   "chip": "Digital agency · Avadi, Chennai",
+   "heading": "Let's build your",
+   "description": "MR Coders Hub is a digital agency in Chennai. We build websites, apps and software, grow businesses with social media, SEO, AEO, GEO and ads, and train students through internships and projects.",
+   "cta_label": "Hire us",
+   "cta_url": "contact.html#consult",
+   "cta2_label": "See our work",
+   "cta2_url": "portfolio.html",
+   "slides": [
+    {
+     "word": "projects",
+     "caption": "Websites, apps & software",
+     "image": "assets/hero-projects-900.webp",
+     "badge_value": "120+",
+     "badge_label": "Projects delivered",
+     "badge_note": "websites, apps, software"
+    },
+    {
+     "word": "future",
+     "caption": "Marketing that brings leads",
+     "image": "assets/hero-future-900.webp",
+     "badge_value": "+210%",
+     "badge_label": "Organic traffic",
+     "badge_note": "Chennai retail client"
+    },
+    {
+     "word": "skills",
+     "caption": "Internships & student projects",
+     "image": "assets/hero-skills-900.webp",
+     "badge_value": "150+",
+     "badge_label": "Students trained",
+     "badge_note": "on real projects"
+    }
+   ]
+  },
+  "intro": {
+   "eyebrow": "Who we are",
+   "heading": "One team to build it, launch it and grow it",
+   "text": "MR Coders Hub is a digital agency in Avadi, Chennai. We build the websites, apps and software businesses run on, keep them running, and market them so the right customers find you.",
+   "points": [
+    "Build: websites, web and mobile apps, and custom software",
+    "Support: updates, fixes, security and changes after launch",
+    "Grow: social media, SEO, AEO, GEO, ads and campaigns"
+   ],
+   "stats": [
+    {
+     "value": "120",
+     "suffix": "+",
+     "label": "Projects completed"
+    },
+    {
+     "value": "20",
+     "suffix": "+",
+     "label": "Business clients served"
+    },
+    {
+     "value": "9",
+     "suffix": "",
+     "label": "Services under one roof"
+    },
+    {
+     "value": "150",
+     "suffix": "+",
+     "label": "Students trained"
+    }
+   ]
+  },
+  "services": {
+   "eyebrow": "What we do",
+   "heading": "Everything your business needs online, under one roof",
+   "cards": [
+    {
+     "service": "web-development-chennai",
+     "title": "Website & app development",
+     "text": "Business websites, e-commerce stores, web applications and mobile apps. Fast, mobile-first and ready for SEO from day one."
+    },
+    {
+     "service": "custom-software-development-chennai",
+     "title": "Custom software",
+     "text": "CRM, billing, booking and automation built around how you work."
+    },
+    {
+     "service": "social-media-marketing-chennai",
+     "title": "Social media marketing",
+     "text": "Content, reels and page management for Instagram, Facebook and LinkedIn."
+    },
+    {
+     "service": "seo-services-chennai",
+     "title": "SEO · AEO · GEO",
+     "text": "Rank on Google, win featured answers and get mentioned by AI search tools."
+    },
+    {
+     "service": "google-meta-ads-chennai",
+     "title": "Ads & campaigns",
+     "text": "Google, Meta and YouTube campaigns built for leads and sales."
+    }
+   ]
+  },
+  "projects": {
+   "eyebrow": "Recent work",
+   "heading": "Websites and apps we have built"
+  },
+  "testimonials": {
+   "eyebrow": "Testimonials",
+   "heading": "What our clients say"
+  },
+  "faq": {
+   "heading": "Questions, answered",
+   "text": "Can't find what you need? Message us and a real person will reply.",
+   "items": [
+    {
+     "q": "What services does MR Coders Hub offer?",
+     "a": "We build websites, web and mobile apps and custom software, provide support and maintenance, and run digital marketing: social media, SEO, AEO, GEO, ads and campaigns."
+    },
+    {
+     "q": "Do you support websites and apps after launch?",
+     "a": "Yes. Our support and maintenance service covers updates, fixes, backups, security and content changes."
+    },
+    {
+     "q": "What are AEO and GEO?",
+     "a": "AEO (answer engine optimisation) makes your content the direct answer to a question on Google. GEO (generative engine optimisation) helps AI assistants like ChatGPT, Gemini and Google AI Overviews mention your business."
+    },
+    {
+     "q": "Do you work with businesses outside Avadi?",
+     "a": "Yes. We are based in Avadi and work with businesses across Chennai."
+    },
+    {
+     "q": "Do you offer internships and student projects?",
+     "a": "Yes. We run a 3-month internship on live client projects and guided student projects. See our careers page for details."
+    }
+   ]
+  },
+  "cta": {
+   "heading": "Have a project in mind?",
+   "text": "Tell us what you want to build or grow. We reply on WhatsApp or by phone."
+  }
+ },
+ "settings": {
+  "site_name": "MR Coders Hub",
+  "tagline": "A digital agency in Avadi, Chennai. We build websites, apps and software, and grow businesses with social media, SEO, AEO, GEO and ads.",
+  "phone_primary": "+91 93607 39559",
+  "phone_secondary": "+91 72002 21422",
+  "whatsapp": "+91 93607 39559",
+  "email_primary": "info@mrcodershub.com",
+  "email_leads": "info@mrcodershub.com",
+  "address": "9th Street, Kamaraj Nagar, Avadi, Chennai 600071",
+  "map_url": "https://www.google.com/maps/search/?api=1&query=9th+Street+Kamaraj+Nagar+Avadi+Chennai+600071",
+  "instagram": "https://www.instagram.com/mr__coders__hub",
+  "linkedin": "https://www.linkedin.com/company/mr-coders-hub",
+  "github": "https://github.com/MR-CodersHub",
+  "facebook": "",
+  "youtube": "",
+  "seo_default_title": "MR Coders Hub | Websites, Apps & Digital Marketing in Chennai",
+  "seo_default_description": "Chennai digital agency for websites, apps, custom software, SEO, AEO, GEO, social media and ads, plus internships for students.",
+  "ga4_id": "",
+  "meta_pixel_id": "",
+  "gsc_file": ""
+ }
+}

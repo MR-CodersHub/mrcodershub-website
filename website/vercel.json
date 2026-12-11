@@ -1,0 +1,16 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/booking.html", "destination": "/internship-in-chennai.html", "permanent": true },
+    { "source": "/category2.html", "destination": "/services.html", "permanent": true },
+    { "source": "/category3.html", "destination": "/web-development-chennai.html", "permanent": true },
+    { "source": "/college-projects.html", "destination": "/student-projects-chennai.html", "permanent": true },
+    { "source": "/category4.html", "destination": "/student-projects-chennai.html", "permanent": true },
+    { "source": "/projects.html", "destination": "/portfolio.html", "permanent": true },
+    { "source": "/case-studies.html", "destination": "/portfolio.html", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/(css|js)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }] }
+  ]
+}
