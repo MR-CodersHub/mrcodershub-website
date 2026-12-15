@@ -87,10 +87,17 @@
   {
    "path": "terms.html",
    "priority": "0.3"
+  },
+  {
+   "path": "website-development-avadi.html",
+   "priority": "0.9"
   }
  ],
  "org": {
-  "@type": "ProfessionalService",
+  "@type": [
+   "ProfessionalService",
+   "LocalBusiness"
+  ],
   "@id": "https://mrcodershub.com/#org",
   "name": "MR Coders Hub",
   "url": "https://mrcodershub.com/",
@@ -101,20 +108,65 @@
   "description": "Digital agency in Chennai building websites, apps and custom software, with support, social media marketing, SEO, AEO, GEO and ad campaigns. Also runs internships and student projects.",
   "address": {
    "@type": "PostalAddress",
-   "streetAddress": "9th Street, Kamaraj Nagar",
-   "addressLocality": "Avadi, Chennai",
+   "streetAddress": "Keynes Austin, Ground Floor, New No. 6, 9th Street, Kamaraj Nagar",
+   "addressLocality": "Avadi",
    "addressRegion": "Tamil Nadu",
    "postalCode": "600071",
    "addressCountry": "IN"
   },
-  "areaServed": {
-   "@type": "City",
-   "name": "Chennai"
-  },
+  "areaServed": [
+   {
+    "@type": "City",
+    "name": "Avadi"
+   },
+   {
+    "@type": "City",
+    "name": "Ambattur"
+   },
+   {
+    "@type": "City",
+    "name": "Pattabiram"
+   },
+   {
+    "@type": "City",
+    "name": "Thirumullaivoyal"
+   },
+   {
+    "@type": "City",
+    "name": "Chennai"
+   },
+   {
+    "@type": "AdministrativeArea",
+    "name": "Thiruvallur district"
+   }
+  ],
   "sameAs": [
    "https://www.instagram.com/mr__coders__hub",
    "https://www.linkedin.com/company/mr-coders-hub",
    "https://github.com/MR-CodersHub"
-  ]
+  ],
+  "contactPoint": [
+   {
+    "@type": "ContactPoint",
+    "telephone": "+91-93607-39559",
+    "contactType": "customer service",
+    "areaServed": "IN",
+    "availableLanguage": [
+     "English",
+     "Tamil"
+    ]
+   },
+   {
+    "@type": "ContactPoint",
+    "telephone": "+91-72002-21411",
+    "contactType": "sales",
+    "areaServed": "IN",
+    "availableLanguage": [
+     "English",
+     "Tamil"
+    ]
+   }
+  ],
+  "priceRange": "₹₹"
  }
 }

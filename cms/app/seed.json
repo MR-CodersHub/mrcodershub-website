@@ -112,6 +112,14 @@
     {
      "q": "Can you redesign my existing website?",
      "a": "Yes. We review what you have, keep what is working, and rebuild the rest."
+    },
+    {
+     "q": "How much does a website cost?",
+     "a": "It depends on the number of pages and features, such as online payments or a booking form. After a free call we send a fixed quote, so you know the full price before we start."
+    },
+    {
+     "q": "How long does it take to build a website?",
+     "a": "It depends on the size of the site and how quickly content is ready. We share a timeline with your quote and keep you updated at each step."
     }
    ],
    "form_options": [
@@ -202,7 +210,7 @@
    "client_keys": [
     "vmm"
    ],
-   "seo_title": "Web & Mobile App Development in Chennai | MR Coders Hub",
+   "seo_title": "Mobile App Development Company in Chennai | MR Coders Hub",
    "meta_description": "Customer portals, booking systems, dashboards and e-commerce apps, built and supported by MR Coders Hub in Chennai."
   },
   {
@@ -339,7 +347,7 @@
     "Not sure yet"
    ],
    "client_keys": [],
-   "seo_title": "Website Maintenance & Support in Chennai | MR Coders Hub",
+   "seo_title": "Website Maintenance & Support Plans Chennai | MR Coders Hub",
    "meta_description": "Website and app updates, bug fixes, backups, security, speed checks and content changes from a local Chennai team."
   },
   {
@@ -788,7 +796,7 @@
   {
    "slug": "local-seo-checklist-chennai",
    "title": "Local SEO checklist for Chennai small businesses",
-   "author": "MR Coders Hub",
+   "author": "Sakthi",
    "category": "Local SEO",
    "excerpt": "When someone in Avadi, Anna Nagar or Velachery searches \"near me\", Google shows three businesses on a map before any website. This checklist is how you get into those three.",
    "content": "<h2>1. Claim and verify your Google Business Profile</h2>\n<p>Search your business name on Google. If a profile exists, claim it. If not, create one at business.google.com and complete the verification. Nothing else on this list matters as much.</p>\n\n<h2>2. Fill in every field</h2>\n<ul>\n<li>Choose the most specific primary category, then add secondary ones.</li>\n<li>Add your services with short descriptions.</li>\n<li>Set accurate opening hours, including holidays like Pongal and Diwali.</li>\n<li>Write a description that says what you do and which areas of Chennai you serve.</li>\n</ul>\n\n<h2>3. Add real photos every month</h2>\n<p>Upload photos of your shop front, team, products and work. Profiles with fresh photos look active, and customers trust what they can see.</p>\n\n<h2>4. Ask every happy customer for a review</h2>\n<p>Reviews are one of the strongest local ranking signals. Create a short review link from your profile and send it on WhatsApp right after a job is done. Reply to every review, good or bad.</p>\n\n<h2>5. Keep your name, address and phone identical everywhere</h2>\n<p>Write your business name, address and phone number one way, then use exactly that everywhere: your website, Google, Facebook and directories. Small differences confuse Google.</p>\n\n<h2>6. List your business on Indian directories</h2>\n<p>Create or update listings on Justdial, Sulekha, IndiaMART (for B2B) and any directory specific to your industry. Use the same details from step 5.</p>\n\n<h2>7. Put your address and a map on your website</h2>\n<p>Show your full address and phone number in the footer of every page, and add a clear contact page with a Google Maps link.</p>\n\n<h2>8. Add LocalBusiness schema</h2>\n<p>Schema markup is a small piece of code that tells Google your business name, address, phone and hours in a format it reads directly. Ask your developer to add it to your home page.</p>\n\n<h2>9. Create a page for each main service</h2>\n<p>One page that lists everything ranks for nothing. A page called \"AC service in Avadi\" with real detail ranks far better than a single \"Our services\" section.</p>\n\n<h2>10. Mention the areas you serve</h2>\n<p>If you serve nearby areas like Ambattur, Poonamallee or Thirumullaivoyal, say so naturally on your service pages, and only where you really do serve them.</p>\n\n<h2>11. Post updates on your Google profile</h2>\n<p>Use Google Business Profile posts for offers, events and new work. It takes ten minutes a week and keeps your listing active.</p>\n\n<h2>12. Measure what is working</h2>\n<p>Check your profile's performance tab for calls, direction requests and website clicks. Connect Google Search Console to your website to see which searches bring visitors.</p>\n\n<div class=\"note\"><strong>Where to start this week:</strong> do steps 1 to 4. They take an afternoon and usually make the biggest difference to Google Maps visibility.</div>\n\n<h2>Want us to do it for you?</h2>\n<p>Our team handles local SEO for Chennai businesses, from Google Business Profile to directory listings and monthly reports. <a href=\"/seo-services-chennai.html\">See our SEO services</a> or <a href=\"/contact.html#consult\">book a free audit</a>.</p>",
@@ -800,7 +808,7 @@
   {
    "slug": "seo-vs-aeo-vs-geo",
    "title": "SEO vs AEO vs GEO: what is the difference?",
-   "author": "MR Coders Hub",
+   "author": "Sakthi",
    "category": "AI search",
    "excerpt": "Your customers no longer only type into Google and scroll. They ask questions, read the answer box, and increasingly ask AI assistants. Here is what each kind of optimisation does, and where a small business should start.",
    "content": "<h2>SEO: ranking your pages</h2>\n<p>Search engine optimisation helps your website appear in the list of results when someone searches for what you sell, such as \"website design company in Avadi\". It covers a fast, mobile-friendly site, clear pages for each service, the right keywords, links from other sites and, for local businesses, a complete Google Business Profile.</p>\n\n<h2>AEO: becoming the direct answer</h2>\n<p>Answer engine optimisation aims to make your content the answer itself: the featured snippet at the top of Google, a \"People also ask\" result, or what a voice assistant reads out. Search engines pick content that answers a question clearly and quickly.</p>\n<ul>\n<li>Write pages around the real questions customers ask.</li>\n<li>Answer each question in the first two or three sentences, then add detail.</li>\n<li>Use FAQ sections and structured data (schema) so machines understand the questions and answers.</li>\n</ul>\n\n<h2>GEO: getting mentioned by AI assistants</h2>\n<p>Generative engine optimisation is about tools like Google AI Overviews, ChatGPT, Gemini and Perplexity. When someone asks \"which agency builds websites in Chennai?\", these tools write an answer and may mention or cite businesses. GEO improves the signals they rely on.</p>\n<ul>\n<li>Consistent business details everywhere: your website, Google Business Profile and directories.</li>\n<li>Clear \"about\" and service pages that state who you are, where you are and what you do.</li>\n<li>Reviews and mentions on trusted third-party sites.</li>\n<li>Helpful, original content that other sites want to reference.</li>\n</ul>\n\n<h2>Do you need all three?</h2>\n<p>Yes, but in order. SEO is the foundation, because AI tools and answer boxes lean on well-structured, well-ranked websites. AEO and GEO build on top of it. A practical starting plan:</p>\n<ol>\n<li>Fix your website basics and Google Business Profile (SEO).</li>\n<li>Add a clear FAQ to each service page and mark it up with schema (AEO).</li>\n<li>Make your business details consistent everywhere and collect reviews (GEO).</li>\n<li>Check monthly how Google and AI tools describe your business, and adjust.</li>\n</ol>\n\n<div class=\"note\"><strong>Honest note:</strong> nobody can guarantee what Google or an AI assistant will show. What you can control is how clear, consistent and trustworthy your information is.</div>\n\n<h2>Want help with SEO, AEO and GEO?</h2>\n<p>We help Chennai businesses get found on Google and in AI answers. <a href=\"/aeo-geo-services.html\">See our AEO and GEO service</a>, <a href=\"/seo-services-chennai.html\">our SEO service</a>, or <a href=\"/contact.html#consult\">book a free consultation</a>.</p>",
@@ -812,7 +820,7 @@
   {
    "slug": "small-business-website-checklist",
    "title": "Small business website checklist: 10 things that bring enquiries",
-   "author": "MR Coders Hub",
+   "author": "Sakthi",
    "category": "Websites",
    "excerpt": "A good-looking website is not enough. It has to load fast, explain what you do in seconds and make it easy to contact you. Use this checklist to review your own site.",
    "content": "<h2>1. It works perfectly on phones</h2>\n<p>Most visitors arrive on a phone. Check that text is readable without zooming, buttons are easy to tap and nothing scrolls sideways.</p>\n\n<h2>2. It loads in a couple of seconds</h2>\n<p>Large photos are the usual cause of slow sites. Compress images, use modern formats like WebP, and avoid heavy sliders and plugins you do not need.</p>\n\n<h2>3. Visitors understand what you do immediately</h2>\n<p>Your main headline should say what you offer and where, in plain words. \"Cab booking in Chennai\" beats \"Welcome to our website\".</p>\n\n<h2>4. One page for each main service</h2>\n<p>Separate pages for each service help customers find what they need and help Google rank you for each search.</p>\n\n<h2>5. Contact is one tap away</h2>\n<p>Show your phone number, a WhatsApp button and a short enquiry form on every page. Many customers in India prefer WhatsApp to email.</p>\n\n<h2>6. Proof that you deliver</h2>\n<p>Show past work, client names, real reviews and results. Trust is what turns a visitor into an enquiry.</p>\n\n<h2>7. Your address and map are easy to find</h2>\n<p>Put your full address in the footer and link to Google Maps. Keep it identical to your Google Business Profile.</p>\n\n<h2>8. SEO basics are in place</h2>\n<ul>\n<li>A unique title and description for every page.</li>\n<li>Clear headings and descriptive image text.</li>\n<li>A sitemap submitted to Google Search Console.</li>\n<li>Schema markup for your business and FAQs.</li>\n</ul>\n\n<h2>9. You can measure it</h2>\n<p>Install Google Analytics and track the actions that matter, such as calls, WhatsApp clicks and form submissions. Otherwise you are guessing.</p>\n\n<h2>10. It is secure and kept up to date</h2>\n<p>Use HTTPS, keep software updated, take regular backups and remove anything you no longer use.</p>\n\n<div class=\"note\"><strong>Quick test:</strong> open your website on your phone, on mobile data, and try to contact yourself in under 30 seconds. If it is hard for you, it is harder for customers.</div>\n\n<h2>Want a website that ticks every box?</h2>\n<p>We build fast, mobile-first websites that are ready for SEO from day one. <a href=\"/web-development-chennai.html\">See website development</a> or <a href=\"/pricing.html\">get an instant estimate</a>.</p>",
@@ -964,12 +972,12 @@
   "site_name": "MR Coders Hub",
   "tagline": "A digital agency in Avadi, Chennai. We build websites, apps and software, and grow businesses with social media, SEO, AEO, GEO and ads.",
   "phone_primary": "+91 93607 39559",
-  "phone_secondary": "+91 72002 21422",
+  "phone_secondary": "+91 72002 21411",
   "whatsapp": "+91 93607 39559",
   "email_primary": "info@mrcodershub.com",
   "email_leads": "info@mrcodershub.com",
-  "address": "9th Street, Kamaraj Nagar, Avadi, Chennai 600071",
-  "map_url": "https://www.google.com/maps/search/?api=1&query=9th+Street+Kamaraj+Nagar+Avadi+Chennai+600071",
+  "address": "Keynes Austin, Ground Floor, New No. 6, 9th Street, Kamaraj Nagar, Avadi, Chennai 600071",
+  "map_url": "https://www.google.com/maps/search/?api=1&query=MR+Coders+Hub+Keynes+Austin+9th+Street+Kamaraj+Nagar+Avadi+Chennai+600071",
   "instagram": "https://www.instagram.com/mr__coders__hub",
   "linkedin": "https://www.linkedin.com/company/mr-coders-hub",
   "github": "https://github.com/MR-CodersHub",

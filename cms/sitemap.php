@@ -19,7 +19,8 @@ try {
 }
 foreach (site_data()['static_pages'] as $p) {
     if (empty($hidden[$p['path'] === '' ? 'index.html' : $p['path']])) {
-        $urls[] = [site_url($p['path']), $p['priority'], null];
+        $file = __DIR__ . '/' . ($p['path'] === '' ? 'index.html' : $p['path']);
+        $urls[] = [site_url($p['path']), $p['priority'], is_file($file) ? date('Y-m-d', (int) filemtime($file)) : null];
     }
 }
 try {

@@ -29,7 +29,7 @@ const draft = (it) => it.draft ? h('span', { class: 'cms-draft' }, it.draft === 
 const swap = (el, kids) => { if (el) el.replaceChildren(...kids); };
 const host = (u) => String(u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 /* ------------------------------------------------------------ site-wide settings */
-const DEF = { wa: '919360739559', p1: '+91 93607 39559', p2: '+91 72002 21422', mail: 'info@mrcodershub.com', addr: '9th Street, Kamaraj Nagar, Avadi, Chennai 600071' };
+const DEF = { wa: '919360739559', p1: '+91 93607 39559', p2: '+91 72002 21411', mail: 'info@mrcodershub.com', addr: 'Keynes Austin, Ground Floor, New No. 6, 9th Street, Kamaraj Nagar, Avadi, Chennai 600071' };
 function applySettings(s) {
 if (!s) return;
 const wa = s.whatsapp_digits || DEF.wa;
@@ -126,7 +126,7 @@ const h1 = $('h1.hh');
 if (h1 && hero.heading) { h1.firstChild.nodeValue = hero.heading + ' '; }
 const slides = hero.slides || [];
 const words = slides.map((s) => s.word).filter(Boolean);
-if (h1 && words.length) { setText(h1.querySelector('.sr'), words.slice(0, -1).join(', ') + ' and ' + words.slice(-1)); $$('.rot .w', h1).forEach((w, i) => setText(w, words[i])); }
+if (h1 && words.length) { setText(h1.querySelector('.sr'), words.slice(0, -1).join(', ') + ' and ' + words.slice(-1)); $$('.rot .w', h1).forEach((w, i) => { if (words[i]) w.dataset.w = words[i]; }); }
 setText($('[data-cms="hero.description"]'), hero.description);
 for (const k of ['cta', 'cta2']) {
 const a = $(`[data-cms="hero.${k}"]`);
