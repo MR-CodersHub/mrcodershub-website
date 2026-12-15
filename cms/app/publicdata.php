@@ -171,6 +171,7 @@ function shell(string $which, array $v): string
     $ft = fn($g) => implode('', array_map(fn($s) => '<li><a href="' . $p . e($s['url']) . '">' . e($s['title']) . '</a></li>',
         array_filter($nav, fn($s) => $s['category'] === $g)));
     $head = $v['head'] ?? '';
+    $head .= ga_snippet();
     if (!empty($v['noindex'])) {
         $head .= "<meta name=\"robots\" content=\"noindex\">\n";
     }

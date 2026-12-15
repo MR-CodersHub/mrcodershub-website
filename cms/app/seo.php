@@ -65,9 +65,28 @@ function seo_save(array $in, array $u): array
     return $row + ['path' => $path];
 }
 
+/** Google tag (GA4) snippet for the <head>, so Google can see the tag in the page source. */
+function ga_snippet(): string
+{
+    try {
+        $id = (string) (pub_settings()['ga4_id'] ?? '');
+    } catch (Throwable $e) {
+        return '';
+    }
+    if (!preg_match('/^G-[A-Z0-9]{4,16}$/', $id)) {
+        return '';
+    }
+    return '<script async src="https://www.googletagmanager.com/gtag/js?id=' . $id . '"></script>' . "\n"
+        . "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','$id');</script>\n";
+}
+
 /** Writes saved SEO into a static page's HTML. */
 function seo_apply(string $html, string $path): string
 {
+    $ga = ga_snippet();
+    if ($ga !== '' && strpos($html, 'googletagmanager.com/gtag/js') === false) {
+        $html = preg_replace('#</head>#', $ga . '</head>', $html, 1) ?? $html;
+    }
     $o = seo_overrides()[$path] ?? null;
     if (!$o) {
         return $html;
