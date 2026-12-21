@@ -1,0 +1,50 @@
+/* Portfolio page: filters, project grid and detail dialog (uses site.css variables) */
+.pf2-bar{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.pf2-filters{display:flex;flex-wrap:wrap;gap:8px}
+.pf2-f{font:600 14px var(--h);padding:10px 20px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pf2-f:hover{border-color:var(--blue);color:var(--blue)}
+.pf2-f.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+.pf2-f:focus-visible,.pf2-more:focus-visible,.pf2-link:focus-visible,.pf2-thumb:focus-visible,.pf2-x:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.pf2-key{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.pf2-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pf2-card{padding:14px 14px 22px;gap:6px;height:100%}
+.pf2-card[hidden]{display:none}
+.pf2-thumb{position:relative;display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--soft);cursor:pointer;aspect-ratio:8/5;margin-bottom:12px}
+.pf2-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s}
+.pf2-card:hover .pf2-thumb img{transform:scale(1.04)}
+.pf2-badge{display:inline-flex;align-items:center;gap:6px;font:700 11.5px var(--h);letter-spacing:.04em;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.pf2-badge.is-live{background:var(--navy);color:#fff}
+.pf2-badge.is-concept{background:#fff3e3;color:var(--orange-d);border:1px solid #f7c98a}
+.pf2-thumb .pf2-badge{position:absolute;left:12px;top:12px;box-shadow:0 2px 10px rgba(11,42,79,.25)}
+.pf2-card .kicker,.pf2-card h3,.pf2-card p,.pf2-feats,.pf2-act{margin-inline:10px}
+.pf2-card h3{margin-block:2px 4px}
+.pf2-card>p{color:var(--mut);margin-block:0 6px}
+.pf2-card .pf2-feats{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-block:4px 14px}
+.pf2-feats li{font:500 12.5px var(--b);padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.pf2-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.pf2-more{font:600 14.5px var(--h);padding:0 20px;min-height:44px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.pf2-more:hover{background:var(--navy);border-color:var(--navy)}
+.pf2-link{font:600 14.5px var(--h);color:var(--orange-d);text-decoration:none;padding:10px 4px}
+.pf2-link:hover{text-decoration:underline}
+.pf2-empty,.pf2-note{color:var(--mut);font-size:14.5px;max-width:70ch;margin:26px 0 0}
+.pf2-empty{font-size:16px;text-align:center;margin-inline:auto}
+@media(max-width:1020px){.pf2-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.pf2-grid{grid-template-columns:1fr}.pf2-filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-5vw;padding:2px 5vw 8px;scrollbar-width:none;width:calc(100% + 10vw)}.pf2-filters::-webkit-scrollbar{display:none}.pf2-f{flex:0 0 auto}.pf2-act{flex-direction:column;align-items:stretch}.pf2-more{width:100%}.pf2-link{text-align:center}}
+/* detail dialog */
+.pf2-dlg{border:0;padding:0;border-radius:24px;width:min(980px,94vw);max-height:92vh;overflow:auto;background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(11,42,79,.35)}
+.pf2-dlg::backdrop{background:rgba(11,42,79,.6);backdrop-filter:blur(3px)}
+.pf2-dlg[open]{animation:pf2in .25s ease}
+@keyframes pf2in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pf2-x{position:absolute;right:14px;top:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 12px rgba(11,42,79,.25)}
+.pf2-d{display:grid;grid-template-columns:1.1fr 1fr}
+.pf2-d-img{background:var(--soft);padding:clamp(14px,2vw,24px)}
+.pf2-d-img img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:14px;box-shadow:0 10px 30px rgba(11,42,79,.18)}
+.pf2-d-body{padding:clamp(22px,3.2vw,40px);display:flex;flex-direction:column;gap:12px}
+.pf2-d-body h2{margin:0;font-size:clamp(24px,3vw,32px)}
+.pf2-d-body h4{margin:10px 0 0;font:700 13px var(--h);text-transform:uppercase;letter-spacing:.1em;color:var(--blue)}
+.pf2-d-body p{margin:0;color:var(--mut)}
+.pf2-d-body ul{margin:0;padding-left:20px;display:grid;gap:5px}
+.pf2-d-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pf2-d-cta .btn{min-height:48px;padding:0 22px;font-size:15px}
+@media(max-width:760px){.pf2-d{grid-template-columns:1fr}.pf2-dlg{width:100vw;max-height:100vh;border-radius:0}}
+@media(prefers-reduced-motion:reduce){.pf2-dlg[open]{animation:none}.pf2-thumb img{transition:none}.pf2-card:hover .pf2-thumb img{transform:none}}
