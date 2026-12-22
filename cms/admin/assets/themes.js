@@ -94,7 +94,7 @@ window.MRCHThemes = (() => {
       const s = h('select', { id, onchange: changed }, o.options.map(([v, l]) => h('option', { value: v, selected: v === value }, l))); ctrl = s; get = () => s.value;
     } else if (type === 'pick') {
       let v = value || ''; const kind = { fx_fall: 'motif', bar_icon: 'motif', hang: 'hang', hero_scene: 'scene', ft_scene: 'scene' }[key] || 'figure';
-      const bs = o.options.map(([k, l]) => h('button', { type: 'button', title: l, 'aria-label': l, 'aria-pressed': String(k === v), html: k ? META.art[kind + ':' + k] : null, onclick: () => { v = k; bs.forEach((b, i) => b.setAttribute('aria-pressed', String(o.options[i][0] === v))); name.textContent = l; changed(); } }, k ? null : 'None'));
+      const bs = o.options.map(([k, l]) => h('button', { type: 'button', title: l, 'aria-label': l, 'aria-pressed': String(k === v), html: k ? META.art[kind + ':' + k].replace(/\bg(\d+)\b/g, 'g$1' + key) : null, onclick: () => { v = k; bs.forEach((b, i) => b.setAttribute('aria-pressed', String(o.options[i][0] === v))); name.textContent = l; changed(); } }, k ? null : 'None'));
       const name = h('span', { class: 'count' }, (o.options.find((x) => x[0] === v) || ['', 'None'])[1]);
       ctrl = h('div', { class: 'tm-pick ' + kind, role: 'group', 'aria-label': label }, bs); ctrl.nameEl = name; get = () => v;
     } else if (type === 'image') { const w = K.imageWidget(value, changed, true); ctrl = w.el; get = w.get; }
