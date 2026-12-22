@@ -38,6 +38,10 @@ RewriteRule ^$ page.php?f=index.html [L,QSA]
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^([a-z0-9-]+\.html)$ page.php?f=$1 [L,QSA]
 
+# Blog posts saved as files get the same treatment
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(blog/[a-z0-9-]+\.html)$ page.php?f=$1 [L,QSA]
+
 # Blog posts and service pages come from the CMS (same addresses as before)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^blog/([a-z0-9-]+)\.html$ render.php?type=blog&slug=$1 [L,QSA]

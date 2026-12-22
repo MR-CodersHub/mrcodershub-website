@@ -20,7 +20,7 @@ try {
     [$code, $html] = $type === '404' ? [404, render_404()] : render_page($type, $slug);
     http_response_code($code);
     header('Cache-Control: ' . (preview_mode() ? 'private, no-store' : 'public, max-age=0, must-revalidate'));
-    echo $html;
+    echo theme_inject($html, $type);
 } catch (Throwable $e) {
     error_log('[mrch render] ' . $e->getMessage());
     // Database unavailable: fall back to the last static copy of the page, if there is one.

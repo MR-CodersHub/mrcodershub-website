@@ -86,6 +86,10 @@ function seed_database(int $adminId): array
             }
             $done['settings'] = count($seed['settings']);
         }
+        if (!DB::value('SELECT COUNT(*) FROM ' . DB::t('themes'))) {
+            themes_seed($adminId);
+            $done['themes'] = 1;
+        }
         // The site's existing images become reusable items in the media library.
         if (!DB::value('SELECT COUNT(*) FROM ' . DB::t('media'))) {
             $n = 0;

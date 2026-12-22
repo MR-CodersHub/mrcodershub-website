@@ -7,7 +7,7 @@ Source for **[mrcodershub.com](https://mrcodershub.com)**: the public website an
 | Folder | What it is |
 |---|---|
 | `website/` | The public site: 25 HTML pages (incl. 9 service pages and 3 blog posts), CSS, JavaScript, fonts, images, Open Graph images. Works on its own as a static site. |
-| `cms/` | The CMS: dashboard (`admin/`), JSON API (`api/`), PHP code (`app/`), installer, media uploads, server-rendered service/blog pages, live sitemap, `.htaccess`. |
+| `cms/` | The CMS: dashboard (`admin/`), JSON API (`api/`), PHP code (`app/`), installer, media uploads, server-rendered service/blog pages, seasonal theme manager, live sitemap, `.htaccess`. |
 | `DEPLOYMENT.md` | Full cPanel deployment guide, dashboard guide, API reference and security notes. |
 
 ## Stack

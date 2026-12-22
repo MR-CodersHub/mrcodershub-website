@@ -16,9 +16,9 @@ const ROLES = [
 
 const ROLE_CAPS = [
     'super_admin' => ['content.edit', 'content.publish', 'content.delete', 'media.upload', 'media.delete',
-        'homepage.edit', 'settings.edit', 'users.manage', 'logs.view', 'enquiries.manage', 'seo.edit'],
+        'homepage.edit', 'settings.edit', 'users.manage', 'logs.view', 'enquiries.manage', 'seo.edit', 'themes.manage'],
     'content_manager' => ['content.edit', 'content.publish', 'content.delete', 'media.upload', 'media.delete',
-        'homepage.edit', 'logs.view', 'enquiries.manage', 'seo.edit'],
+        'homepage.edit', 'logs.view', 'enquiries.manage', 'seo.edit', 'themes.manage'],
     'editor' => ['content.edit', 'media.upload'],
 ];
 

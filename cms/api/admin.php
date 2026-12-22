@@ -40,6 +40,10 @@ try {
     $post = $method === 'POST';
     $route = ($post ? 'POST ' : 'GET ') . $r;
 
+    if ($r === 'themes' || str_starts_with($r, 'themes.')) {
+        theme_api($route, $id);
+    }
+
     switch ($route) {
         /* ---------------------------------------------------------- session */
         case 'POST login':

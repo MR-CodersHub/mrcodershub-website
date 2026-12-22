@@ -1,0 +1,161 @@
+/* MR Coders Hub — Theme Manager. Added to a page only while a theme is live.
+   Every rule starts at html.th, and each feature has its own class, so anything a theme
+   leaves empty keeps the look from site.css. Values come from the --th-* variables that
+   the dashboard writes; nothing seasonal is hardcoded here. */
+@font-face{font-family:"TH Playfair";src:url(../assets/fonts/theme-playfair.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"TH Cinzel";src:url(../assets/fonts/theme-cinzel.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"TH Baloo";src:url(../assets/fonts/theme-baloo.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* ---------- colours: small coloured text is kept readable, the logo keeps the brand blue */
+html.th .logo{color:#0063a8}
+html.th-col :is(.eyebrow,.pill,.kicker,.ml,.sp-stu .sp-n,.hs-hint span),html.th-col .points li::before,html.th-col .why div::before,html.th-col .ticks li::before{color:var(--th-ink)}
+html.th-col :is(.biz .kicker,.biz.card .kicker,.card.biz .more){color:var(--blue)}
+html.th-col :is(.dark,.sp-proc,.sp-cta,.cta,.ab-p.mid) :is(.eyebrow,.kicker,.more,.ab-vals span,h2 em){color:var(--th-dk-hl,#ffd9a8)}
+html.th-col :is(.badge:not(.bl) b,.sp-dot,.card:hover .go,.stp.active .stp-n,.hs-b:hover),html.th-col details[open] summary::after{color:var(--th-onp)}
+html.th-col .ft-ic,html.th-col .sp-ck{background:rgba(255,255,255,.1);color:var(--th-ft-hl,var(--orange))}
+html.th-dk .bento .feat .ic{color:var(--th-dk-hl)}
+html.th-soft :is(.sea,.sp-inc){background:var(--th-soft)}
+html.th-fh :is(h1,h2,h3){font-family:var(--th-fh)}
+
+/* ---------- header and navigation */
+html.th-hero .bar{background:rgba(255,255,255,.97)}
+html.th-hd .bar{background:var(--th-hd)}
+html.th-hdt #nav a:not(.btn),html.th-hdt .logo{color:var(--th-hdt)}
+html.th-hdt #nav .ddc a{color:var(--ink)}
+html.th-hdt.th-hd #nav a:not(.btn):hover{background:rgba(128,128,128,.18)}
+html.th-hdb .bar{border-color:var(--th-hdb)}
+html.th-hda #nav a[aria-current=page]{background:var(--th-hda)}
+html.th-hdat #nav a[aria-current=page]{color:var(--th-hdat)}
+@media(max-width:1240px){html.th-hd #nav{background:var(--th-hd)}}
+
+/* ---------- buttons and cards */
+html.th-btnt .btn-stu,html.th-btnt #nav .btn-stu{color:var(--th-btnt)}
+html.th-btn .btn-stu,html.th-btn #nav .btn-stu{background:var(--th-btn);color:var(--th-btnt)}
+html.th-btn .btn-stu:hover{filter:brightness(1.08)}
+html.th-btnr .btn{border-radius:var(--th-btnr)}
+html.th-cb :is(.card,.sp-card,.ab-p,.route li,details,.pub){border-color:var(--th-cb)}
+html.th-ctop :is(.card,.facts):not(.feat){background-image:var(--th-ctop);background-size:100% 5px;background-repeat:no-repeat}
+html.th-ctop .facts::before{display:none}
+html.th-shine main>section:first-child .btn-stu,html.th-shine .th-promo .btn-stu{position:relative;overflow:hidden}
+html.th-shine main>section:first-child .btn-stu::after,html.th-shine .th-promo .btn-stu::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-80px) skewX(-18deg);animation:th-shine 6s 2s infinite}
+@keyframes th-shine{0%{transform:translateX(-80px) skewX(-18deg)}18%,100%{transform:translateX(320px) skewX(-18deg)}}
+
+/* ---------- dark sections, call to action, footer */
+html.th-dk :is(.dark,.bento .feat,.sp-proc,.sp-panel,.sp-card:first-child,.tkt,.ct-card,.cert,.cr-panel,.ab-p.mid){background:var(--th-dk)}
+html.th-dk .sp-dot{box-shadow:0 0 0 8px rgba(255,255,255,.08)}
+html.th-cta :is(.cta,.sp-cta){background:var(--th-cta)}
+html.th-ft .ft{background:var(--th-ft)}
+html.th-col :is(.cta,.sp-cta,.sp-panel,.sp-proc)::after,html.th-col .ft::before,html.th-col .bento .feat::before{background:radial-gradient(closest-side,var(--th-glow),transparent)}
+html.th-col .dark .sweep path{stroke:var(--orange)}
+
+/* ---------- page banner. The border trick paints the gradient behind the header without moving anything */
+html.th-hero main>section:first-child{position:relative;isolation:isolate;overflow:hidden;overflow:clip;margin-top:-88px;border-top:88px solid transparent;background-image:var(--th-hero);background-origin:border-box;background-clip:border-box;background-size:cover;background-position:center;background-repeat:no-repeat}
+html.th-hero main>section:first-child::before,html.th-hero main>section:first-child::after{display:none}
+html.th-hero main>section:first-child:has(+.tight),html.th-hero main>section:first-child:has(+.cr-paths){margin-bottom:28px}
+html.th-hero main>section:first-child>:not(#th-hero){position:relative;z-index:1}
+html.th-dark main>section:first-child :is(h1,.kh-stats b){color:#fff}
+html.th-dark main>section:first-child>.wrap>:is(.eyebrow,.lede,p,div:not([class*=vis]))>.lede,
+html.th-dark main>section:first-child :is(.lede,.cap,.kh-stats span,.sp-sub):not(.card *,.facts *,.form *){color:#dbe6f1}
+html.th-dark main>section:first-child .eyebrow{color:var(--th-hl)}
+html.th-dark main>section:first-child .kh-stats{border-color:rgba(255,255,255,.2)}
+html.th-dark main>section:first-child .dots button::before{background:rgba(255,255,255,.35)}
+html.th-dark main>section:first-child .dots button[aria-pressed=true]::before{background:var(--th-hl)}
+html.th-dark main>section:first-child .blob::after{border-color:rgba(255,255,255,.35)}
+html.th-dark main>section:first-child .orbit{border-color:rgba(255,255,255,.28)}
+html.th-hero main>section:first-child :is(.hl,.rot .w){color:var(--th-hl)}
+html.th-dark main>section:first-child :is(.hl,.rot .w)::after{background:var(--orange)}
+html.th-light main>section:first-child :is(h1){color:var(--ink)}
+html.th-light main>section:first-child .lede{color:#3f4a5a}
+
+#th-hero{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.th-hang{position:absolute;top:-6px;left:0;right:0;height:78px;z-index:2}
+.th-hang i{position:absolute;inset:0;background:repeat-x 50% 0/240px 78px;background-image:var(--th-hang-a)}
+.th-hang i:nth-child(2){background-image:var(--th-hang-b)}
+.th-hang i:nth-child(3){background-image:var(--th-hang-c)}
+html.th-anim .th-hang i+i{animation:th-glow 3.2s ease-in-out infinite}
+html.th-anim .th-hang i:nth-child(3){animation-delay:-1.6s}
+@keyframes th-glow{50%{opacity:.12}}
+.th-scene{position:absolute;left:0;right:0;bottom:-1px;height:clamp(44px,6.4vw,92px);background:var(--th-scene) repeat-x 50% 100%/auto 100%}
+.th-fig{position:absolute;bottom:10px;width:clamp(110px,11vw,190px);display:none}
+.th-fig svg{display:block;width:100%;height:auto}
+.th-fig-l{left:max(10px,calc(50% - 770px))}
+.th-fig-r{right:max(10px,calc(50% - 790px))}
+@media(min-width:1500px){.th-fig{display:block}}
+main>section:first-child:has(+.tight) .th-fig,main>.sp-hero:first-child .th-fig-r{display:none}
+@media(max-width:600px){.th-hang{height:58px}.th-hang i{background-size:180px 58px}}
+
+/* ---------- effects: only transform and opacity move, so they stay off the main thread */
+.th-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.th-fx.page{position:fixed;z-index:35}
+.th-p{position:absolute;top:0;left:var(--x);width:var(--z);height:var(--z);opacity:0;will-change:transform;animation:th-fall var(--t) linear var(--w) infinite}
+.th-p::before{content:"";display:block;width:100%;height:100%;background:var(--th-p) 50%/contain no-repeat;animation:th-sway calc(var(--t)/3.2) ease-in-out infinite alternate}
+.th-p.r::before{animation-name:th-spin}
+@keyframes th-fall{0%{transform:translate3d(0,-60px,0);opacity:0}6%,88%{opacity:var(--o)}100%{transform:translate3d(var(--dx),var(--h),0);opacity:0}}
+@keyframes th-sway{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@keyframes th-spin{from{transform:translateX(-12px) rotate(-70deg)}to{transform:translateX(12px) rotate(110deg)}}
+.th-s{position:absolute;left:var(--x);top:var(--y);width:var(--z);height:var(--z);background:var(--th-s) 50%/contain no-repeat;opacity:0;animation:th-twinkle var(--t) ease-in-out var(--w) infinite}
+@keyframes th-twinkle{0%,55%,100%{opacity:0;transform:scale(.3) rotate(0)}28%{opacity:.95;transform:scale(1) rotate(45deg)}}
+.th-w{position:absolute;left:var(--x);top:var(--y);width:var(--z);height:var(--z);margin:calc(var(--z)/-2);opacity:0;animation:th-burst var(--t) cubic-bezier(.1,.7,.3,1) var(--w) infinite}
+.th-w{background:50%/contain no-repeat}
+.th-w.w0{background-image:var(--th-fw0)}.th-w.w1{background-image:var(--th-fw1)}.th-w.w2{background-image:var(--th-fw2)}
+@keyframes th-burst{0%{opacity:0;transform:scale(.05)}5%{opacity:1}22%{opacity:.9;transform:scale(1)}36%,100%{opacity:0;transform:scale(1.12) translateY(12px)}}
+.th-off *,.th-still .th-fx *,.th-still .th-hang i,.th-still .btn::after{animation-play-state:paused!important}
+.th-still .th-p,.th-still .th-w{display:none}
+.th-fxbtn{position:fixed;left:18px;bottom:18px;z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);color:#0d1b2e;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.th-fxbtn svg{width:18px;height:18px}
+@media(max-width:600px){.th-fxbtn{width:40px;height:40px;left:12px;bottom:24px}}
+
+/* ---------- announcement bar */
+#th-bar{position:relative;z-index:41;display:flex;align-items:center;justify-content:center;gap:10px 16px;min-height:46px;padding:7px 52px 7px 16px;background:var(--th-bar);color:var(--th-bart);font:500 15px/1.4 var(--b)}
+#th-bar p{margin:0;max-width:none;text-align:center;text-wrap:balance}
+.th-bar-ic{flex:none;width:22px}
+.th-bar-ic svg{display:block;width:22px;height:22px}
+.th-bar-cta{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 14px;border-radius:999px;background:var(--th-barb);color:var(--th-barbt);font:600 13.5px var(--h);text-decoration:none;white-space:nowrap;transition:transform .2s}
+.th-bar-cta:hover{transform:translateY(-1px)}
+#th-bar :focus-visible{outline-color:currentColor}
+.th-x{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:inherit;font:400 24px/1 var(--b);cursor:pointer;opacity:.85;border-radius:50%}
+.th-x:hover{opacity:1}
+#th-bar .th-x{position:absolute;right:4px;top:50%;margin-top:-22px}
+html.th-nobar #th-bar{display:none}
+@media(max-width:760px){#th-bar{flex-wrap:wrap;padding:10px 46px 10px 14px;font-size:14px}.th-bar-ic{display:none}#th-bar .th-x{top:4px;margin:0}}
+
+/* ---------- seasonal banner */
+#th-promo{padding-block:clamp(28px,4vw,56px)}
+.th-promo{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 40px;align-items:center;overflow:hidden;border-radius:32px;padding:clamp(28px,4.4vw,60px);background:var(--th-promo);color:var(--th-promot)}
+.th-promo.solo{grid-template-columns:minmax(0,1fr)}
+.th-promo h2{font-family:var(--th-ff)!important;font-size:clamp(28px,3.2vw,42px);line-height:1.16;letter-spacing:-.01em;margin:0 0 16px;max-width:26ch}
+.th-promo p{margin:0;max-width:52ch;opacity:.92}
+.th-promo .th-eyebrow{font:700 12.5px var(--h);letter-spacing:.12em;text-transform:uppercase;color:var(--th-promohl);margin-bottom:14px;opacity:1}
+.th-promo .ctas{margin-top:26px}
+html.th .th-promo .btn-stu,html.th-ctaw :is(.cta,.sp-cta)>:not(.form) .btn-stu{background:var(--th-w,#fff);color:var(--th-wt,#0b2a4f)}
+html.th .th-promo .btn-stu{--th-w:var(--th-promot);--th-wt:var(--th-promob)}
+.th-ghost{border-color:currentColor;color:inherit;background:transparent}
+.th-promo-a{display:flex;align-items:flex-end;justify-content:center;gap:4%;align-self:end;margin-bottom:calc(-1*clamp(8px,2vw,28px))}
+.th-promo-a span{flex:0 1 230px}
+.th-promo-a span+span{flex-basis:180px}
+.th-promo-a svg{display:block;width:100%;height:auto}
+.th-promo-a.img{margin:0;align-self:stretch}
+.th-promo-a.img img{width:100%;height:100%;min-height:220px;max-height:380px;object-fit:cover;border-radius:20px}
+@media(max-width:820px){.th-promo{grid-template-columns:minmax(0,1fr);border-radius:26px}.th-promo-a span{flex-basis:140px}.th-promo-a span+span{flex-basis:112px}}
+
+/* ---------- scenery above the footer, drawn inside the gap that is already there */
+#th-foot{position:relative;height:0;z-index:0;pointer-events:none}
+#th-foot i{--g:clamp(40px,6vw,80px);position:absolute;left:0;right:0;top:0;height:calc(var(--g) + 1px);background:var(--th-fscene) repeat-x 50% 100%/auto min(100%,72px)}
+html:has(#th-foot) .ft::after{display:none}
+
+/* ---------- popup */
+#th-pop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(7,20,40,.6);animation:th-in .25s}
+.th-pop{position:relative;width:min(440px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;color:var(--ink);border-radius:28px;padding:32px 30px 30px;text-align:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.th-pop h2{font-family:var(--th-ff)!important;font-size:28px;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px}
+.th-pop p{color:var(--mut);margin:0 auto 22px}
+.th-pop .th-x{position:absolute;right:8px;top:8px;z-index:1}
+.th-pop-img{width:calc(100% + 60px);max-width:none;margin:-32px -30px 24px;max-height:260px;object-fit:cover}
+.th-pop-fig{width:130px;margin:0 auto 14px}
+.th-pop-fig svg{display:block;width:100%;height:auto}
+@keyframes th-in{from{opacity:0}}
+
+.th-ribbon{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:95;background:#0d1b2e;color:#fff;border-radius:999px;padding:10px 20px;font:600 14px var(--h);white-space:nowrap;box-shadow:0 14px 34px -12px rgba(0,0,0,.6)}
+
+/* ---------- less motion, and printing */
+@media (prefers-reduced-motion:reduce){.th-fx,.th-fxbtn{display:none!important}}
+@media print{#th-bar,#th-hero,#th-foot,#th-pop,.th-fx,.th-fxbtn{display:none!important}}

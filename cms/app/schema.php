@@ -105,6 +105,14 @@ function schema_tables(): array
                 ['noindex', 'tinyint', null, '0'], ['updated_by', 'int'], ['updated_at', 'datetime']],
             'unique' => [['path']], 'index' => [],
         ],
+        'themes' => [
+            'cols' => [
+                ['name', 'str', 190], ['description', 'text'], ['occasion', 'str', 60], ['thumbnail', 'str', 255], ['config', 'json'],
+                ['mode', 'str', 12, "'off'"], ['starts_at', 'datetime'], ['ends_at', 'datetime'],
+                ['created_by', 'int'], ['updated_by', 'int'], ['created_at', 'datetime'], ['updated_at', 'datetime'],
+            ],
+            'unique' => [], 'index' => [['mode', 'starts_at']],
+        ],
         'activity_logs' => [
             'cols' => [
                 ['admin_id', 'int'], ['admin_name', 'str', 120], ['action', 'str', 40], ['module', 'str', 40],
@@ -125,10 +133,14 @@ function schema_columns(string $table): array
     return array_merge(['id'], array_map(fn($c) => $c[0], $t['cols']));
 }
 
-function ddl(string $driver, string $prefix = ''): array
+/** $only limits the statements to the named tables (used when an update adds one). */
+function ddl(string $driver, string $prefix = '', array $only = []): array
 {
     $out = [];
     foreach (schema_tables() as $name => $t) {
+        if ($only && !in_array($name, $only, true)) {
+            continue;
+        }
         $tbl = $prefix . $name;
         $cols = [];
         $cols[] = $driver === 'mysql'

@@ -34,7 +34,7 @@ if (preg_match('#^/(google[a-z0-9]+\.html)$#', $uri, $m)) {
     require $root . '/gsc.php';
     return true;
 }
-if ($uri === '/' || preg_match('#^/([a-z0-9-]+\.html)$#', $uri, $pm) && is_file($root . $uri)) {
+if ($uri === '/' || preg_match('#^/((?:blog/)?[a-z0-9-]+\.html)$#', $uri, $pm) && is_file($root . $uri)) {
     $_GET['f'] = $uri === '/' ? 'index.html' : $pm[1];
     require $root . '/page.php';
     return true;

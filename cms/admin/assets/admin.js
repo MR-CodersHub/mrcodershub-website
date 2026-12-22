@@ -18,6 +18,7 @@
     home: '<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/>',
     media: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
     settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>',
+    themes: '<path d="M12 2a10 10 0 1 0 0 20c1.5 0 2.2-1 2.2-2 0-1.4-1.2-1.6-1.2-2.9 0-1 .8-1.6 1.8-1.6H17a5 5 0 0 0 5-5C22 5.6 17.5 2 12 2Z"/><circle cx="7" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/>',
     users: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/>',
     activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
     plus: '<path d="M12 5v14M5 12h14"/>', edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
@@ -198,7 +199,7 @@
     return [
       ['Overview', [['#/', 'Dashboard', 'dash'], can('enquiries.manage') && ['#/enquiries', 'Enquiries', 'inbox', S.me.new_enquiries]].filter(Boolean)],
       ['Content', Object.keys(mods).map((k) => ['#/m/' + k, mods[k].label, k])],
-      ['Website', [can('homepage.edit') && ['#/homepage', 'Homepage', 'home'], ['#/media', 'Media library', 'media'], can('seo.edit') && ['#/seo', 'Page SEO', 'search'], can('settings.edit') && ['#/settings', 'Settings', 'settings']].filter(Boolean)],
+      ['Website', [can('homepage.edit') && ['#/homepage', 'Homepage', 'home'], can('themes.manage') && ['#/themes', 'Themes', 'themes'], ['#/media', 'Media library', 'media'], can('seo.edit') && ['#/seo', 'Page SEO', 'search'], can('settings.edit') && ['#/settings', 'Settings', 'settings']].filter(Boolean)],
       ['Admin', [can('users.manage') && ['#/users', 'Users', 'users'], can('logs.view') && ['#/activity', 'Activity log', 'activity'], ['#/help', 'Help & guide', 'help']].filter(Boolean)],
     ].filter((g) => g[1].length);
   };
@@ -272,6 +273,7 @@
       if (parts[0] === 'profile') return viewProfile();
       if (parts[0] === 'enquiries' && can('enquiries.manage')) return viewEnquiries();
       if (parts[0] === 'seo' && can('seo.edit')) return viewSeo();
+      if (parts[0] === 'themes' && can('themes.manage')) return window.MRCHThemes.view(parts.slice(1), KIT);
       if (parts[0] === 'help') return viewHelp(parts[1]);
       v.replaceChildren(h('div', { class: 'card empty' }, h('h3', null, 'Page not found'), h('p', null, 'This section does not exist or your role cannot open it.'), h('a', { class: 'btn', href: '#/' }, 'Back to dashboard')));
     } catch (e) { showError(e); }
@@ -1157,6 +1159,10 @@
     fill(); return box;
   }
 
+  /* ------------------------------------------------------------------ what assets/themes.js needs from here */
+  const KIT = { h, ic, svg, btn, api, toast, modal, confirmBox, busy, badge, fmtDate, setTitle, setView, showError, imageWidget, siteUrl, state: S, reload: () => route(),
+    dirty: (v = true) => { S.dirty = v; }, setHash: (x) => { lastHash = x; history.replaceState(null, '', x); } };
+
   /* ------------------------------------------------------------------ help & guide */
   const GUIDE = [
     ['start', 'Signing in and finding your way', [
@@ -1190,6 +1196,13 @@
       'Hero: change the heading, description, buttons and the three rotating slides (word, image, caption and badge).',
       'Services section: pick which services show and in what order. The first card is the large one.',
       'Press Save section. The home page updates immediately.']],
+    ['themes', 'Festival and seasonal themes', [
+      'Open Themes. The card at the top shows what visitors see now: the default website or a theme.',
+      'New theme: pick a ready-made starting point (Christmas, Pongal, Diwali, Eid, a business promotion…) or a blank one, then change colours, banner, buttons, decorations, animations and messages. The preview on the right follows every change. Switch it between desktop, tablet and mobile.',
+      'To schedule, open “Details & dates”, choose Scheduled and set the start and end. The theme switches itself on and off at those times (India time).',
+      'To go live straight away, press Activate on its card. Only one theme shows at a time; an activated theme comes before scheduled ones.',
+      'Restore default website brings back the normal look at once. Your themes stay saved.',
+      'To reuse a theme next year, press Duplicate or simply set new dates.']],
     ['images', 'Upload and replace images', [
       'Open Media library and drop files onto the upload box (JPG, PNG, WebP, GIF or PDF, up to 8 MB). You see a preview of each image while it uploads.',
       'Images are resized and converted to WebP automatically so pages stay fast.',

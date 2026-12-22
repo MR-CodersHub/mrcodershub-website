@@ -221,6 +221,23 @@ CREATE TABLE IF NOT EXISTS `mrch_page_seo` (
   UNIQUE KEY `uq_page_seo_path` (`path`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `mrch_themes` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(190) NULL,
+  `description` TEXT NULL,
+  `occasion` VARCHAR(60) NULL,
+  `thumbnail` VARCHAR(255) NULL,
+  `config` MEDIUMTEXT NULL,
+  `mode` VARCHAR(12) NOT NULL DEFAULT 'off',
+  `starts_at` DATETIME NULL,
+  `ends_at` DATETIME NULL,
+  `created_by` INT NULL,
+  `updated_by` INT NULL,
+  `created_at` DATETIME NULL,
+  `updated_at` DATETIME NULL,
+  KEY `ix_themes_mode_starts_at` (`mode`,`starts_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS `mrch_activity_logs` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `admin_id` INT NULL,

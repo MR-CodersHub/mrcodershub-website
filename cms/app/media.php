@@ -143,7 +143,8 @@ function media_repoint(string $from, string $to): int
             }
         }
     }
-    foreach (['homepage_sections' => 'data', 'page_seo' => 'og_image'] as $tbl => $col) {
+    themes_ensure();
+    foreach ([['homepage_sections', 'data'], ['page_seo', 'og_image'], ['themes', 'config'], ['themes', 'thumbnail']] as [$tbl, $col]) {
         foreach (DB::all('SELECT id, ' . DB::col($tbl, $col) . ' v FROM ' . DB::t($tbl)) as $r) {
             if (is_string($r['v']) && str_contains($r['v'], $from)) {
                 DB::update($tbl, (int) $r['id'], [$col => $swap($r['v'])]);
@@ -276,6 +277,10 @@ function media_usage(string $path): array
     }
     foreach (DB::all('SELECT path FROM ' . DB::t('page_seo') . " WHERE og_image LIKE ? ESCAPE '!'", [$like]) as $r) {
         $used[] = ['module' => 'seo', 'label' => 'Page SEO', 'id' => 0, 'title' => $r['path']];
+    }
+    themes_ensure();
+    foreach (DB::all('SELECT id, name FROM ' . DB::t('themes') . " WHERE config LIKE ? ESCAPE '!' OR thumbnail LIKE ? ESCAPE '!'", [$like, $like]) as $r) {
+        $used[] = ['module' => 'themes', 'label' => 'Themes', 'id' => (int) $r['id'], 'title' => $r['name']];
     }
     foreach (DB::all('SELECT section_key FROM ' . DB::t('homepage_sections') . " WHERE data LIKE ? ESCAPE '!'", [$like]) as $r) {
         $used[] = ['module' => 'homepage', 'label' => 'Homepage', 'id' => 0, 'title' => $r['section_key']];

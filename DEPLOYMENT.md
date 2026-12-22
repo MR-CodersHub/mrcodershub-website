@@ -71,7 +71,7 @@ Recommended PHP settings (*Select PHP Version → Options*): `upload_max_filesiz
    - Enter the database details from step 2 (host is normally `localhost`).
    - Create the first **Super Admin** (your name, email, a password of 10+ characters with letters and numbers).
    - Click *Install*. The installer:
-     - creates the 12 tables
+     - creates the 15 tables
      - loads your current content (9 services, 7 projects, 7 clients, 3 blog posts, homepage text, contact details, 21 images)
      - creates your account
      - writes the private config file. When the hosting allows it, this goes **outside** `public_html` (`/home/cpaneluser/mrch-config.php`); otherwise it goes to `config/config.php`, which the web can't reach.
@@ -102,6 +102,7 @@ to create the Super Admin and load the content.
 | **Clients** | The “Trusted by” strip on the home page, and on the service pages you link them to. |
 | **Testimonials** | “What our clients say” on the home page (hidden until one is published). |
 | **Homepage** | Hero heading, rotating words and images, intro and numbers, service cards, section headings, FAQ, closing call to action. |
+| **Themes** | Seasonal looks for the whole website: Christmas, Pongal, Diwali, Eid, promotions and more. See section 12. |
 | **Media library** | Upload images (re-encoded to WebP, resized, thumbnails made) and PDFs. Organise by folder, set alt text, and *Replace image* swaps a file everywhere it is used. It shows where each file is used before you delete it. |
 | **Enquiries** | Every website form (contact, quote, internship, careers, student projects, pricing estimate) is saved here. Open one to WhatsApp, call or email the person, add private notes and set *New / Contacted / Closed / Spam*. Search, filter and export to CSV. The menu badge shows how many are new. |
 | **Page SEO** | Title, description, share image and *hide from Google* for each fixed page (Home, About, Contact…), with a Google preview. Hidden pages get `noindex` and leave the sitemap. The home page cannot be hidden. |
@@ -121,7 +122,7 @@ see drafts; visitors and Google never do. Every delete asks for confirmation.
 | Publish, unpublish, reorder, delete content | ✓ | ✓ | — |
 | Edit published (live) content | ✓ | ✓ | — |
 | Homepage editor, delete media | ✓ | ✓ | — |
-| Activity log, Enquiries, Page SEO | ✓ | ✓ | — |
+| Activity log, Enquiries, Page SEO, Themes | ✓ | ✓ | — |
 | Website settings, users | ✓ | — | — |
 
 ## 5. How the website reads the CMS
@@ -176,6 +177,8 @@ the `X-CSRF-Token` header (returned by `me` and `login`).
 | POST | `media.replace&id=` | Replace a file everywhere it is used | Content Manager |
 | GET / POST | `enquiries` / `enquiries.update` / `enquiries.delete` / `enquiries.export` | Enquiry inbox, status, notes, CSV | Content Manager |
 | GET / POST | `seo` / `seo.save` | Page SEO overrides | Content Manager |
+| GET | `themes` / `themes.meta` / `themes.get&id=` | Themes and which one is live; settings, presets and art; one theme | Content Manager |
+| POST | `themes.save` / `themes.mode&id=` / `themes.restore` / `themes.duplicate&id=` / `themes.delete&id=` / `themes.compile` | Create or edit; `on`, `off` or `scheduled`; back to default; copy; delete; live preview | Content Manager |
 | GET | `system` | Server health checks | Super Admin |
 
 Modules: `projects`, `services`, `blogs`, `courses`, `clients`, `testimonials`.
@@ -183,7 +186,7 @@ Errors return `{"error": "...", "fields": {"field": "message"}}` with codes 401,
 
 ## 7. Database tables (prefix `mrch_`)
 `admins`, `login_attempts`, `projects`, `services`, `blogs`, `courses`, `clients`, `testimonials`,
-`media`, `homepage_sections`, `settings`, `activity_logs`, `enquiries`, `page_seo`. Every content table has `status`,
+`media`, `homepage_sections`, `settings`, `activity_logs`, `enquiries`, `page_seo`, `themes`. Every content table has `status`,
 `published_at`, `sort_order`, `created_by`, `updated_by`, `created_at` and `updated_at`.
 Lists such as gallery, tags, features and FAQ are stored as JSON text.
 
@@ -242,3 +245,40 @@ The static pages are generated from `src/` by `build.py`; `release.sh` builds ev
 For local testing without cPanel:
 `php -S 127.0.0.1:8090 -t build/cpanel build/cpanel/tools/router.php`. The router copies the
 `.htaccess` rules. Use a config with `'driver' => 'sqlite'` for a throwaway database.
+
+## 12. Themes
+
+A theme changes colours, the page banner, header, buttons, cards, footer, decorations, animations and
+seasonal messages. It never edits pages, content or `css/site.css`. With no live theme, pages are sent
+exactly as before.
+
+**Which theme shows:** one at a time. A theme switched on by hand comes first, then the scheduled theme that
+started last. Dates use the site's time zone (Asia/Kolkata) and are checked on every page view, so no cron job
+is needed. *Restore default website* switches off whatever is live and keeps future schedules.
+
+**How it works**
+
+| File | Role |
+|---|---|
+| `app/themes.php` | Settings list (`theme_schema`), validation, compiler, schedule, page injection, admin API |
+| `app/theme-art.php` | Decorations: small shapes, illustrations, scenery, garlands. Add an entry and it appears in the dashboard. |
+| `app/theme-presets.php` | Starting points under *New theme* |
+| `css/theme.css`, `js/theme.js` | Loaded only while a theme is live. All values come from `--th-*` variables. |
+| `admin/assets/themes.js`, `themes.css` | Dashboard screens |
+
+`page.php` and `render.php` pass each finished page through `theme_inject()`. If anything fails there, the
+normal page is sent and the reason goes to the PHP error log.
+
+**Updating a site installed before version 1.1:** upload the changed files. The `themes` table and the
+Christmas & New Year theme (switched off) are created the first time an admin opens *Themes*. If the live
+`.htaccess` has lines cPanel added, do not overwrite it. Add this above
+`# Blog posts and service pages come from the CMS`:
+
+```
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(blog/[a-z0-9-]+\.html)$ page.php?f=$1 [L,QSA]
+```
+
+Without it, everything works except that blog posts stored as files keep the default look.
+
+Themes need the PHP version of the site. The static copy on Vercel always shows the default look.
