@@ -572,6 +572,8 @@ if (a) feel(a.matches('.wa') ? 'inLove' : 'starry', 1600);
 document.addEventListener('focusin', (e) => { if (idleMood() && e.target.matches('form input,form textarea,form select')) feel('thinking', 2600); });
 document.addEventListener('submit', (e) => { if (!hidden && e.target.matches('form[data-wa]')) { feel('starry', 5000); huby.act('flip'); say('Thank you!', 3000); } });
 
+addEventListener('mrch:snowman', () => { if (!hidden && !isOpen() && !drag) { feel('starry', 4500); huby.act('hop'); say('Wow, you built a snowman!', 3600); } });
+
 // dozes off after 30 quiet seconds, wakes when something moves
 let nap = 0;
 const awake = () => {
