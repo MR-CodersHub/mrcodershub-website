@@ -422,7 +422,7 @@ const box = document.createElement('div');
 box.className = 'huby';
 const wa = (window.MRCH && window.MRCH.wa) || '919360739559';
 const icon = document.querySelector('.wa svg');
-box.innerHTML = `<div class="huby-box" id="hubyBox"><p></p><button type="button" class="huby-x" aria-label="Close message"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="huby-links"></div><button type="button" class="huby-home" hidden>Move Huby back to the corner</button><button type="button" class="huby-hide">Hide Huby for now</button></div><button type="button" class="huby-btn" aria-label="Huby, the MR Coders Hub helper: open quick links, or drag to move" aria-expanded="false" aria-controls="hubyBox"></button>`;
+box.innerHTML = `<div class="huby-box" id="hubyBox"><p></p><button type="button" class="huby-x" aria-label="Close message"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="huby-links"></div><button type="button" class="huby-home" hidden>Move Huby back to the corner</button><button type="button" class="huby-hide">Hide Huby for now</button></div><button type="button" class="huby-btn" aria-label="Huby, the MR Coders Hub helper: chat, or drag to move" aria-expanded="false" aria-controls="hubyBox"></button>`;
 const q = (s) => box.querySelector(s), btn = q('.huby-btn'), links = q('.huby-links');
 q('p').textContent = HELLO;
 for (const [t, href] of LINKS) { const a = document.createElement('a'); a.href = root + href; a.textContent = t; links.append(a); }
@@ -440,7 +440,8 @@ huby.svg.setAttribute('aria-hidden', 'true');
 let calm = 0, hush = 0, hidden = false, moved = false, mood = 'calm', drag = null, noClick = false;
 const line = q('.huby-box p');
 const clampTo = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
-const isOpen = () => box.classList.contains('open');
+let chat = null, wanted = false;
+const isOpen = () => !!chat && chat.open || box.classList.contains('open');
 const feel = (name, ms) => { clearTimeout(calm); mood = name; huby.express(name); if (ms) calm = setTimeout(() => { mood = 'calm'; huby.express('calm'); }, ms); };
 
 // Messages float above him. The menu opens on his right, or on his left near the right edge.
@@ -468,11 +469,37 @@ if (isOpen()) return;
 clearTimeout(hush); line.textContent = text; box.classList.add('say'); place();
 hush = setTimeout(() => box.classList.remove('say'), ms);
 };
-const open = (on) => {
-clearTimeout(hush); box.classList.remove('say'); box.classList.toggle('open', on);
-btn.setAttribute('aria-expanded', String(on));
-if (on) { line.textContent = HELLO; place(); feel('happy'); huby.act('hop'); } else { feel('calm'); reset(); }
+const dock = () => {
+if (!chat || !chat.open) return;
+const r = btn.getBoundingClientRect(), W = chat.el.offsetWidth, H = chat.el.offsetHeight, vw = document.documentElement.clientWidth;
+let x = r.right + 10, y = clampTo(r.bottom - H, 12, innerHeight - H - 12);
+if (x + W > vw - 12) x = r.left - W - 10;
+if (x < 12) { x = clampTo(r.left + r.width / 2 - W / 2, 12, vw - W - 12); y = clampTo(r.top - H - 10, 12, innerHeight - H - 12); }
+chat.el.style.left = x + 'px'; chat.el.style.top = y + 'px';
 };
+const open = (on) => {
+clearTimeout(hush); box.classList.remove('say');
+wanted = on;
+if (!on) { box.classList.remove('open'); if (chat) chat.show(false); btn.setAttribute('aria-expanded', 'false'); feel('calm'); reset(); return; }
+btn.setAttribute('aria-expanded', 'true'); feel('happy'); huby.act('hop');
+load().then(() => {
+if (!wanted) return;
+chat.home(moved); chat.show(true); dock(); chat.focus();
+}, () => { if (wanted) { box.classList.add('open'); line.textContent = HELLO; place(); } });
+};
+let loading = null;
+const load = () => loading || (loading = new Promise((done, fail) => {
+const s = document.createElement('script');
+s.src = root + 'js/huby-chat.js?v=1';
+s.onload = () => {
+chat = window.HubyChat.create({ root, wa, hello: HELLO, start: students ? LINKS.slice(0, 1) : [],
+onClose: () => { open(false); btn.focus(); }, onHome: () => q('.huby-home').click(), onHide: () => q('.huby-hide').click(),
+onMood: (m) => { if (!hidden) feel(m, m === 'thinking' ? 0 : 2600); } });
+btn.setAttribute('aria-controls', 'hubyChat'); done();
+};
+s.onerror = () => { s.remove(); loading = null; fail(); };
+document.body.append(s);
+}));
 
 /* moving him: x and y are 0..1 of the free space, so he keeps his spot when the window changes size */
 const home = q('.huby-home');
@@ -489,7 +516,7 @@ if (r.right > a.right - 58 && r.left < a.right && r.bottom > a.top && r.top < a.
 };
 try { const s = JSON.parse(localStorage.getItem('hubySpot')); if (Array.isArray(s) && s.length === 2 && s.every((v) => v >= 0 && v <= 1)) { const [fx, fy] = free(); moveTo(4 + s[0] * fx, 4 + s[1] * fy); clearWa(); } } catch { /* nothing saved */ }
 const reset = () => { if (spot) show(); else box.style.cssText = ''; };
-addEventListener('resize', () => { reset(); if (isOpen()) place(); });
+addEventListener('resize', () => { reset(); if (box.classList.contains('open')) place(); dock(); });
 
 btn.addEventListener('pointerdown', (e) => {
 if (e.button) return;
@@ -540,7 +567,7 @@ btn.addEventListener('click', (e) => {
 if (noClick) { noClick = false; return; }
 taps = [...taps.filter((t) => e.timeStamp - t < 1800), e.timeStamp];
 if (taps.length >= 4) { taps = []; if (isOpen()) open(false); feel('laughing', 2400); huby.squish(); say('Hey, that tickles!', 2200); return; }
-open(!isOpen());
+open(!(isOpen() || wanted));
 });
 home.addEventListener('click', () => { open(false); spot = null; moved = false; box.style.cssText = ''; box.classList.remove('moved'); home.hidden = true; try { localStorage.removeItem('hubySpot'); } catch { /* private mode */ } feel('winking', 1800); });
 q('.huby-x').addEventListener('click', () => open(false));
@@ -558,8 +585,8 @@ back.hidden = true; box.classList.remove('gone', 'away'); reset(); huby.resume()
 btn.focus({ preventScroll: true }); feel('happy', 3000); huby.act('hop'); say("I'm back!", 2400); awake();
 });
 if (store.get('sessionStorage', 'hubyHidden')) hide();
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { open(false); btn.focus(); } });
-document.addEventListener('click', (e) => { if (isOpen() && !box.contains(e.target)) open(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (isOpen() || wanted)) { open(false); btn.focus(); } });
+document.addEventListener('click', (e) => { if (box.classList.contains('open') && !box.contains(e.target)) open(false); });
 
 // reactions to what the visitor does on the page
 const idleMood = () => !hidden && !drag && !isOpen() && mood === 'calm';
@@ -569,7 +596,7 @@ if (e.pointerType !== 'mouse' || !idleMood() || box.contains(e.target)) return;
 const a = e.target.closest && e.target.closest('.wa,.btn-stu');
 if (a) feel(a.matches('.wa') ? 'inLove' : 'starry', 1600);
 });
-document.addEventListener('focusin', (e) => { if (idleMood() && e.target.matches('form input,form textarea,form select')) feel('thinking', 2600); });
+document.addEventListener('focusin', (e) => { if (idleMood() && e.target.matches('form input,form textarea,form select') && !(chat && chat.el.contains(e.target))) feel('thinking', 2600); });
 document.addEventListener('submit', (e) => { if (!hidden && e.target.matches('form[data-wa]')) { feel('starry', 5000); huby.act('flip'); say('Thank you!', 3000); } });
 
 addEventListener('mrch:snowman', () => { if (!hidden && !isOpen() && !drag) { feel('starry', 4500); huby.act('hop'); say('Wow, you built a snowman!', 3600); } });
@@ -594,6 +621,6 @@ setTimeout(() => { if (!hidden && !isOpen() && !drag && !moved) { feel('winking'
 
 // steps aside for the footer, unless the visitor chose his place
 const foot = document.querySelector('footer');
-if (foot && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { const away = e.isIntersecting && !moved && !drag; box.classList.toggle('away', away); if (away && isOpen()) open(false); }, { rootMargin: '0px 0px -120px 0px' }).observe(foot);
+if (foot && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { const away = e.isIntersecting && !moved && !drag && !(chat && chat.open); box.classList.toggle('away', away); if (away && box.classList.contains('open')) open(false); }, { rootMargin: '0px 0px -120px 0px' }).observe(foot);
 }
 }
