@@ -449,7 +449,7 @@ document.body.append(s);
 // Winter season effect (js/winter.js): loads only until 31 December 2026, Indian time
 const me = document.querySelector('script[src*="js/site.js"]'), now = Date.now(), ask = /[?&]winter=on\b/.test(location.search);
 if (me && (ask || (now >= Date.parse('2026-12-25T00:00:00+05:30') && now < Date.parse('2027-01-01T00:00:00+05:30')))) {
-const load = () => { const s = document.createElement('script'); s.src = me.src.replace(/site\.js.*$/, 'winter.js?v=3'); document.body.append(s); };
+const load = () => { const s = document.createElement('script'); s.src = me.src.replace(/site\.js.*$/, 'winter.js?v=4'); document.body.append(s); };
 document.readyState === 'complete' ? load() : addEventListener('load', load);
 }
 }

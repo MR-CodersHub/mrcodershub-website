@@ -18,7 +18,7 @@ breeze: 14,                          // everyday sideways drift, pixels a second
 gust: 230,                           // extra push at the peak of a gust
 gustEvery: [9, 16],                  // seconds between gusts
 layer: 48,                           // above the page, below pop-ups
-depth: { bar: 8, card: 12, chat: 8, pill: 7, art: 9, ground: 17 },   // how deep snow settles, pixels
+depth: { bar: 8, card: 12, chat: 8, pill: 7, art: 9, bot: 9, ground: 17 },   // how deep snow settles, pixels
 balls: 9                             // most snowballs at one time
 };
 
@@ -135,6 +135,8 @@ const l = { el, kind, on: false, near: kind !== 'card', max: SEASON.depth[kind] 
 el._snow = l; ledges.push(l); if (kind === 'card') io.observe(el);
 }
 for (const el of document.querySelectorAll(`${PILLS},${ART}`)) if (!el._snow) ledges.push(el._snow = { el, kind: el.matches(ART) ? 'art' : 'pill', on: false, near: false, max: SEASON.depth[el.matches(ART) ? 'art' : 'pill'], show: 0 }), io.observe(el);
+const huby = document.querySelector('.huby-btn');     // Huby arrives a moment after the page
+if (huby && !huby._snow) ledges.push(huby._snow = { el: huby, kind: 'bot', on: false, near: true, max: SEASON.depth.bot });
 if (lettersReady) for (const head of document.querySelectorAll(TEXT)) letters(head);
 ledges = ledges.filter((l) => l.dead ? false : l.el.isConnected || (delete l.el._snow, io.unobserve(l.el), false));
 }
@@ -199,6 +201,33 @@ if (!slide && !word) return true;
 if (+getComputedStyle(own).opacity < .97) return false;
 return !word || Math.abs(l.el.getBoundingClientRect().top - (l.el.parentElement.getBoundingClientRect().top)) < 3;
 }
+/* ---------- snow on Huby ----------
+   It sits on the outline of his head and hat, rides along as he floats, and falls off when he is moved. */
+function measure(l, body, r) {
+const shapes = [body, ...l.el.querySelectorAll('[data-p="hat"] :is(path,circle,ellipse,rect)')]
+.filter((e) => e.getAttribute('fill') !== 'none' && e.getScreenCTM()).map((e) => ({ e, box: e.getBoundingClientRect(), back: e.getScreenCTM().inverse() }));
+const left = Math.min(...shapes.map((q) => q.box.left)), right = Math.max(...shapes.map((q) => q.box.right)), top = Math.min(...shapes.map((q) => q.box.top));
+const step = 2, tops = new Float32Array(Math.floor((right - left) / step) + 1).fill(NONE);
+for (let i = 0; i < tops.length; i++) for (let y = top; y < r.top + r.height * .45; y += 1.5) {
+if (shapes.some((q) => q.e.isPointInFill(new DOMPoint(left + i * step, y).matrixTransform(q.back)))) { tops[i] = y - top; break; }
+}
+outline(l, right - left, tops, step); l.ox = left - r.left; l.oy = top - r.top; l.bw = r.width;
+}
+function shake(l) {
+if (!l.prof) return;
+let had = 0;
+for (let i = 0; i < l.n; i++) { if (l.grip[i] && l.d[i] > 1 && Math.random() < .3) puff(l.x + i * l.step, l.y + l.prof[i], 1, 0, -70); had += l.d[i]; l.d[i] = 0; }
+if (had) { l.quiet = clock + 3; l.touched = true; }
+}
+function onHuby(l) {
+const box = l.el.parentElement, body = l.el.querySelector('[data-p="body"]');
+if (!body || box.matches('.gone,.away') || !l.el.offsetWidth) return;
+const r = body.getBoundingClientRect(), jumped = l.at && Math.hypot(r.left - l.at.left, r.top - l.at.top) > 5;
+l.at = r;
+if (jumped || box.classList.contains('held')) return shake(l);
+if (!l.prof || Math.abs(r.width - l.bw) > 8) measure(l, body, r);
+l.x = r.left + l.ox; l.y = r.top + l.oy; l.on = true;
+}
 // where the page is right now: settled snow follows every scroll, hover and slide
 function look() {
 covers = []; bubbles = []; tick++;
@@ -206,6 +235,7 @@ for (const el of document.querySelectorAll('.slide.on .badge,.slide.on .tagc,.sl
 for (const el of document.querySelectorAll(COVER)) { const r = el.getBoundingClientRect(); if (r.width && r.height && getComputedStyle(el).visibility !== 'hidden') covers.push({ el, l: r.left, t: r.top, r: r.right, b: r.bottom }); }
 for (const l of ledges) {
 l.on = false; if (l.kind === 'text') l.near = l.head._near; if (!l.near || l.dead) continue;
+if (l.kind === 'bot') { onHuby(l); continue; }
 if (!l.shown) { if (l.kind === 'card' && document.documentElement.classList.contains('js') && l.el.closest('.rv:not(.in)')) continue; l.shown = l.kind === 'card'; }
 if (l.kind === 'chat' && getComputedStyle(l.el).visibility === 'hidden') { l.d = null; continue; }
 if (l.show !== undefined) {
@@ -291,20 +321,20 @@ cx.globalAlpha = 1;
 // the cursor or a finger ploughs settled snow and heaps it up in front
 function wipe(x, y, reach) {
 for (const l of ledges) {
-if (!l.on || (l.kind !== 'text' && l.kind !== 'art' && l.kind !== 'pill') || x < l.x - reach || x > l.x + l.w + reach) continue;
+if (!l.on || (l.kind !== 'text' && l.kind !== 'art' && l.kind !== 'pill' && l.kind !== 'bot') || x < l.x - reach || x > l.x + l.w + reach) continue;
 let gone = 0;
 for (let i = at(l, x - reach), z = at(l, x + reach); i <= z; i++) {
 const o = i * l.step, X = l.x + o, b = l.y + curve(l, o), h = l.d[i] * hold(l, o); if (h < .3 || y < b - h - reach || y > b + reach * .9) continue;
 l.d[i] = 0; gone += h; if (Math.random() < .35) puff(X, b - h, 1, clampN(mouse.vx, -300, 300) * .4, -40);
 }
-if (gone) { l.quiet = clock + 12; l.touched = true; }          // stays clean for a while; only falling flakes settle there again
+if (gone) { l.quiet = clock + (l.kind === 'bot' ? 5 : 12); l.touched = true; }          // stays clean for a while; only falling flakes settle there again
 }
 }
 function plough(x0, x1, y) {
 for (let i = 0, n = Math.min(12, Math.ceil(Math.abs(x1 - x0) / 14) || 1); i < n; i++) wipe(x1 + (x0 - x1) * i / n, y, 15);
 const dir = Math.sign(x1 - x0), far = Math.abs(x1 - x0); if (far < 1 || far > 400) return;
 for (const l of [...ledges, ground]) {
-if (l !== ground && (!l.on || l.show !== undefined)) continue;
+if (l !== ground && (!l.on || l.show !== undefined || l.kind === 'bot')) continue;
 if (x1 < l.x - 4 || x1 > l.x + l.w + 4 || masked(l, x1, l.y)) continue;
 const base = l.y + curve(l, x1 - l.x), d = depthAt(l, x1); if (y < base - d - 16 || y > base + 12) continue;
 const a = at(l, Math.min(x0, x1)), b = at(l, Math.max(x0, x1)); let got = 0;
@@ -343,7 +373,7 @@ if (spot) { b.x = spot.o.x; b.y = Math.min(b.y, spot.o.y - spot.gap); b.vx = 0; 
 function gather(b, moved) { // rolling through snow makes the ball grow
 if (moved < .2) return;
 for (const l of [ground, ...ledges]) {
-if (l !== ground && (!l.on || l.show !== undefined || b.x < l.x || b.x > l.x + l.w)) continue;
+if (l !== ground && (!l.on || l.show !== undefined || l.kind === 'bot' || b.x < l.x || b.x > l.x + l.w)) continue;
 const y = l.y + curve(l, b.x - l.x), d = depthAt(l, b.x); if (d < 1.5 || Math.abs(b.y + b.r - (y - d)) > d + 7) continue;
 if (b.r < maxR()) b.r = Math.min(maxR(), b.r + moved * .045 * Math.min(1, d / 6) * (14 / (b.r + 4)));
 const a = at(l, b.x - b.r * .4), z = at(l, b.x + b.r * .4); for (let i = a; i <= z; i++) l.d[i] *= Math.max(.5, 1 - moved * .02); l.touched = true;
