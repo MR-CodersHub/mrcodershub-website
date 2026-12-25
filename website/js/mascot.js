@@ -337,6 +337,8 @@
       push(dx) { if (quiet) return; const v = clamp(dx, -40, 40); sp.lean.v += v * 5; sp.sway.v -= v * 16; sp.hatR.v -= v * 1.5; },
       squish() { if (!quiet) sp.sq.v -= 4.2; },
       look(x, y1) { sp.lx.to = clamp(x, -1, 1); sp.ly.to = clamp(y1, -1, 1); },
+      pause() { cancelAnimationFrame(raf); raf = 0; },
+      resume() { if (!quiet && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } },
       destroy() { cancelAnimationFrame(raf); off.forEach(u => u()); svg.remove(); }
     };
 
@@ -379,13 +381,20 @@ const LINKS = students
   : [['Hire us', 'contact.html#consult'], ['See our work', 'portfolio.html'], ['Internships & projects', 'internship-in-chennai.html']];
 const store = { get(s, k) { try { return window[s].getItem(k); } catch { return null; } }, set(s, k) { try { window[s].setItem(k, '1'); } catch { /* private mode */ } } };
 
-if (!store.get('sessionStorage', 'picoHidden') && !document.querySelector('.pico')) {
+if (!document.querySelector('.pico')) {
 const css = document.createElement('style');
 css.textContent = `
 .pico{position:fixed;right:84px;bottom:14px;z-index:28;font:500 15px/1.45 var(--b,system-ui,sans-serif);color:#0d1b2e;transition:opacity .3s,visibility .3s,transform .5s cubic-bezier(.3,1.4,.5,1)}
 .pico.pico.held{z-index:60;transition:none}.pico.held .pico-btn{cursor:grabbing}
 .wa:hover~.pico:not(.moved),.wa:focus-visible~.pico:not(.moved){transform:translateX(-126px)}
 .pico.away{opacity:0;visibility:hidden}
+.pico.gone{display:none}
+.pico-back{position:fixed;right:0;bottom:92px;z-index:28;display:flex;align-items:center;height:44px;padding:0 8px 0 10px;border:0;border-radius:16px 0 0 16px;background:#0b2a4f;color:#fff;font:600 14px var(--h,system-ui,sans-serif);cursor:pointer;box-shadow:0 12px 26px -10px rgba(11,42,79,.6)}
+.pico-back[hidden]{display:none}
+.pico-back svg{width:30px;height:20px;flex:none}
+.pico-back span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s,margin .35s}
+.pico-back.tell span,.pico-back:hover span,.pico-back:focus-visible span{max-width:130px;margin-right:8px}
+.pico-back:focus-visible{outline:3px solid #f7860a;outline-offset:2px}
 .pico-btn{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:block;width:72px;height:95px;padding:0;border:0;background:none;cursor:grab;-webkit-tap-highlight-color:transparent;border-radius:24px}
 .pico-btn:focus-visible,.pico-box a:focus-visible,.pico-box button:focus-visible{outline:3px solid #0063a8;outline-offset:2px}
 .pico-btn svg{display:block;width:100%;height:100%;pointer-events:none}
@@ -405,8 +414,8 @@ css.textContent = `
 .pico-hide,.pico-home{display:none;width:100%;min-height:44px;margin:4px 0 -10px;border:0;background:none;color:#5a6679;font:500 14px var(--b,system-ui,sans-serif);cursor:pointer}
 .pico.open .pico-hide,.pico.open .pico-home:not([hidden]){display:block}
 @media(max-width:700px){.pico{right:80px;bottom:16px}.pico-btn{width:60px;height:79px}}
-@media(prefers-reduced-motion:reduce){.pico,.pico-box{transition:none}}
-@media print{.pico{display:none}}`;
+@media(prefers-reduced-motion:reduce){.pico,.pico-box,.pico-back span{transition:none}}
+@media print{.pico,.pico-back{display:none}}`;
 document.head.append(css);
 
 const box = document.createElement('div');
@@ -535,7 +544,20 @@ open(!isOpen());
 });
 home.addEventListener('click', () => { open(false); spot = null; moved = false; box.style.cssText = ''; box.classList.remove('moved'); home.hidden = true; try { localStorage.removeItem('picoSpot'); } catch { /* private mode */ } feel('winking', 1800); });
 q('.pico-x').addEventListener('click', () => open(false));
-q('.pico-hide').addEventListener('click', () => { hidden = true; store.set('sessionStorage', 'picoHidden'); box.remove(); pico.destroy(); });
+
+// hiding leaves a small tab with his eyes at the screen edge, which brings him back
+const back = document.createElement('button');
+back.type = 'button'; back.className = 'pico-back'; back.hidden = true; back.setAttribute('aria-label', 'Bring Pico back');
+back.innerHTML = '<span>Bring Pico back</span><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="1" y="1" width="28" height="18" rx="8" fill="#0d0f18" stroke="#4fa9f0" stroke-width="2"/><rect x="8" y="5.5" width="4.5" height="9" rx="2.2" fill="#bef4ff"/><rect x="17.5" y="5.5" width="4.5" height="9" rx="2.2" fill="#bef4ff"/></svg>';
+document.body.append(back);
+const hide = () => { hidden = true; if (isOpen()) open(false); clearTimeout(calm); clearTimeout(hush); box.classList.remove('say'); box.classList.add('gone'); back.hidden = false; pico.pause(); };
+q('.pico-hide').addEventListener('click', () => { hide(); store.set('sessionStorage', 'picoHidden'); back.focus({ preventScroll: true }); back.classList.add('tell'); setTimeout(() => back.classList.remove('tell'), 4000); });
+back.addEventListener('click', () => {
+hidden = false; try { sessionStorage.removeItem('picoHidden'); } catch { /* private mode */ }
+back.hidden = true; box.classList.remove('gone', 'away'); reset(); pico.resume();
+btn.focus({ preventScroll: true }); feel('happy', 3000); pico.act('hop'); say("I'm back!", 2400); awake();
+});
+if (store.get('sessionStorage', 'picoHidden')) hide();
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { open(false); btn.focus(); } });
 document.addEventListener('click', (e) => { if (isOpen() && !box.contains(e.target)) open(false); });
 

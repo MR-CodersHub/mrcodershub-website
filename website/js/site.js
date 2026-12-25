@@ -441,7 +441,7 @@ if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => mini.cla
 const me = document.querySelector('script[src*="js/site.js"]');
 if (me) addEventListener('load', () => setTimeout(() => {
 const s = document.createElement('script');
-s.src = me.src.replace(/site\.js.*$/, 'mascot.js?v=6');
+s.src = me.src.replace(/site\.js.*$/, 'mascot.js?v=7');
 document.body.append(s);
 }, 1500));
 }
