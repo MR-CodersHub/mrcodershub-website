@@ -127,6 +127,7 @@
       torso: path(TORSO, 'fill="#ff5c93"') + path('M50 50L120 36V100H34Z', 'fill="#d63a72"') + path('M-34 74H34L44 100H-44Z', 'fill="#d63a72"'),
       neck: line('M-96 37Q0 63 96 37', '#ff8db3', 13) + line('M-14 57V74M14 57V70', '#fff', 4)
     },
+    get festive() { return { label: 'Festive', ant: this.winter.ant, hat: this.winter.hat }; },
     crew: {
       label: 'MR Coders Hub', ant: [0, -118], sleeve: ['#0b2a4f', '#071d38'],
       hat: path('M-80-64C-84-142 84-142 80-64Q0-92-80-64Z', 'fill="#f7860a"') + path('M22-120C72-112 82-90 80-64Q64-72 46-75Q50-102 22-120Z', 'fill="#d96f00"') + line('M0-122V-86', '#d96f00', 4) + path('M-84-60Q0-100 84-60Q104-52 96-46Q0-82-96-46Q-104-52-84-60Z', 'fill="#d96f00"'),
@@ -187,9 +188,11 @@
         <g data-p="hat"></g>
         ${arm('L')}${arm('R')}
       </g><g data-p="fx"></g></g>`;
+    const floats = opt.limbs === false;
     host.appendChild(svg);
 
     const P = {}; svg.querySelectorAll('[data-p]').forEach(e => { P[e.dataset.p] = e; });
+    if (floats) { for (const k of ['armL', 'armR', 'feet']) P[k].style.display = 'none'; P.cheeks.setAttribute('transform', 'translate(0 19) scale(.9 1)'); }
     const set = (k, o) => { for (const a in o) P[k].setAttribute(a, o[a]); };
 
     /* springs: each value chases its target with stiffness k; "spring" sets how much it overshoots */
@@ -215,10 +218,10 @@
     function draw() {
       const v = k => sp[k].x, sq = clamp(v('sq') + v('crouch'), -.38, .4), sy = 1 + sq, sx = (1 - sq * .72) * v('bw');
       const lean = v('lean') + v('sway') * .25;
-      set('root', { transform: `translate(${f(220 + v('x'))} ${f(408 + y)}) rotate(${f(lean)}) scale(${f(sx * 100) / 100} ${f(sy * 100) / 100}) translate(0 ${-GROUND})` });
+      set('root', { transform: `translate(${f(220 + v('x'))} ${f(408 + y - (floats ? 9 - 6 * Math.sin(clock * 1.9) : 0))}) rotate(${f(lean)}) scale(${f(sx * 100) / 100} ${f(sy * 100) / 100}) translate(0 ${-GROUND})` });
       set('flip', { transform: `rotate(${f(action?.name === 'flip' ? action.rot : 0)})` });
       const up = clamp(-y / 170, 0, 1);
-      set('shadow', { cx: f(220 + v('x')), rx: f(100 * sx * (1 - up * .5)), opacity: f(.2 * (1 - up * .6)) });
+      set('shadow', { cx: f(220 + v('x')), rx: f((floats ? 66 + 5 * Math.sin(clock * 1.9) : 100) * sx * (1 - up * .5)), opacity: f(.2 * (1 - up * .6)) });
 
       const bx = v('ax'), by = v('ay'), dr = v('droop'), tx = bx + v('sway') * 1.1 + dr, ty = by - 44 + Math.abs(dr) * .45 + v('bob');
       set('stem', { d: `M${f(bx)} ${f(by + 8)}Q${f(bx + v('sway') * .1)} ${f(by - 28 + v('bob') * .3)} ${f(tx)} ${f(ty)}` });
@@ -228,9 +231,9 @@
       set('lampShine', { cx: f(tx - 4), cy: f(ty - 5) });
 
       const lx = v('lx'), ly = v('ly');
-      set('visor', { transform: `translate(${f(lx * 5)} ${f(-13 + ly * 3)})` });
+      set('visor', { transform: `translate(${f(lx * 5)} ${f((floats ? -7 : -13) + ly * 3)})${floats ? ' scale(1.09)' : ''}` });
       set('eyes', { transform: `translate(${f(v('ex') + lx * 9)} ${f(v('ey') + ly * 7)})` });
-      set('cheeks', { opacity: f(clamp(v('blush') * .75, 0, .9)) });
+      set('cheeks', { opacity: floats && OUTFITS[st.outfit].torso ? 0 : f(clamp(v('blush') * .75, 0, .9)) });
       const col = `rgb(${['r', 'g', 'b'].map(k => clamp(Math.round(v(k)), 0, 255)).join(' ')})`;
       for (const [s, pre, side] of [['L', 'l_', -1], ['R', 'r_', 1]]) {
         const p = {}; EKEYS.forEach(k => p[k] = v(pre + k)); p.heart = v('heart'); p.star = v('star');
@@ -272,7 +275,7 @@
       sp.armL.to = T.armL; sp.armR.to = T.armR; sp.lean.to = T.lean + lean;
       if (action) {
         const t = action.t += dt;
-        if (action.name === 'wave') { sp.armR.to = 142 + 26 * s(t * 13); sp.lean.to = -5; if (t > 1.9) action = null; }
+        if (action.name === 'wave') { sp.armR.to = 142 + 26 * s(t * 13); sp.lean.to = floats ? 13 * s(t * 7) : -5; if (t > 1.9) action = null; }
         else if (action.name === 'flip') { const q = clamp((t - .13) / .62, 0, 1); action.rot = 360 * (q < .5 ? 2 * q * q : 1 - 2 * (1 - q) ** 2); sp.armL.to = sp.armR.to = 130; if (t > .8) action = null; }
         else if (action.name === 'dance') { sp.lean.to = 13 * s(t * 7); x = 26 * s(t * 3.5); sp.armL.to = 85 + 65 * s(t * 7); sp.armR.to = 85 - 65 * s(t * 7); sq += .07 * s(t * 14); if (t > 3.6) action = null; }
         else action = null;
@@ -356,12 +359,12 @@
   root.Pico = { create, EXPRESSIONS, OUTFITS, COLORS };
 })(window);
 
-/* ---------- Pico on mrcodershub.com: the helper in the bottom-right corner, above the WhatsApp button ----------
+/* ---------- Pico on mrcodershub.com: the helper in the bottom-right corner, beside the WhatsApp button ----------
  * Settings are here. To switch him off, delete the last block of js/site.js.
  */
 {
-const FESTIVE_UNTIL = new Date(2027, 0, 7);            // winter outfit until 6 January 2027, then the MR Coders Hub hoodie
-const OUTFIT = new Date() < FESTIVE_UNTIL ? 'winter' : 'crew';
+const FESTIVE_UNTIL = new Date(2027, 0, 7);            // Christmas hat until 6 January 2027, then the MR Coders Hub hoodie
+const OUTFIT = new Date() < FESTIVE_UNTIL ? 'festive' : 'crew';
 const root = document.currentScript.src.replace(/js\/mascot\.js.*$/, '');
 const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
 const students = /internship|student|careers/.test(location.pathname);
@@ -377,12 +380,13 @@ const store = { get(s, k) { try { return window[s].getItem(k); } catch { return 
 if (!store.get('sessionStorage', 'picoHidden') && !document.querySelector('.pico')) {
 const css = document.createElement('style');
 css.textContent = `
-.pico{position:fixed;right:4px;bottom:82px;z-index:28;font:500 15px/1.45 var(--b,system-ui,sans-serif);color:#0d1b2e;transition:opacity .3s,visibility .3s}
+.pico{position:fixed;right:84px;bottom:14px;z-index:28;font:500 15px/1.45 var(--b,system-ui,sans-serif);color:#0d1b2e;transition:opacity .3s,visibility .3s,transform .5s cubic-bezier(.3,1.4,.5,1)}
+.wa:hover~.pico,.wa:focus-visible~.pico{transform:translateX(-126px)}
 .pico.away{opacity:0;visibility:hidden}
-.pico-btn{display:block;width:116px;height:124px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:24px}
+.pico-btn{display:block;width:72px;height:95px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:24px}
 .pico-btn:focus-visible,.pico-box a:focus-visible,.pico-box button:focus-visible{outline:3px solid #0063a8;outline-offset:2px}
 .pico-btn svg{display:block;width:100%;height:100%;pointer-events:none}
-.pico-box{position:absolute;right:12px;bottom:calc(100% + 6px);width:min(276px,calc(100vw - 28px));padding:16px;background:#fff;border:1px solid #e3e8ef;border-radius:20px 20px 6px 20px;box-shadow:0 24px 50px -18px rgba(11,42,79,.45);opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);transform-origin:calc(100% - 20px) 100%;transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1),visibility .2s}
+.pico-box{position:absolute;right:-66px;bottom:calc(100% + 6px);width:min(276px,calc(100vw - 28px));padding:16px;background:#fff;border:1px solid #e3e8ef;border-radius:20px;box-shadow:0 24px 50px -18px rgba(11,42,79,.45);opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);transform-origin:calc(100% - 105px) 100%;transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1),visibility .2s}
 .pico.say .pico-box,.pico.open .pico-box{opacity:1;visibility:visible;transform:none}
 .pico-box p{margin:0;padding-right:28px;font:600 16px/1.35 var(--h,system-ui,sans-serif);color:#0b2a4f}
 .pico-links{display:none;gap:8px;margin-top:14px}
@@ -395,7 +399,7 @@ css.textContent = `
 .pico-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:#5a6679;cursor:pointer;border-radius:50%}
 .pico-hide{display:none;width:100%;min-height:44px;margin:4px 0 -10px;border:0;background:none;color:#5a6679;font:500 14px var(--b,system-ui,sans-serif);cursor:pointer}
 .pico.open .pico-hide{display:block}
-@media(max-width:700px){.pico-btn{width:84px;height:90px}}
+@media(max-width:700px){.pico{right:80px;bottom:16px}.pico-btn{width:60px;height:79px}}
 @media(prefers-reduced-motion:reduce){.pico,.pico-box{transition:none}}
 @media print{.pico{display:none}}`;
 document.head.append(css);
@@ -415,7 +419,7 @@ if (icon) w.append(icon.cloneNode(true));
 w.append('WhatsApp us'); links.append(w);
 document.body.append(box);
 
-const pico = window.Pico.create(btn, { expression: 'calm', outfit: OUTFIT, color: 'brand', view: '70 100 300 322', drag: false });
+const pico = window.Pico.create(btn, { expression: 'calm', outfit: OUTFIT, color: 'brand', view: '100 104 240 316', drag: false, limbs: false });
 pico.svg.style.overflow = 'visible';
 pico.svg.setAttribute('aria-hidden', 'true');
 
