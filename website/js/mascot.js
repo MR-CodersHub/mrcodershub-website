@@ -1,4 +1,4 @@
-/* Pico, the MR Coders Hub mascot: SVG character engine, then the website helper at the end.
+/* Huby, the MR Coders Hub mascot: SVG character engine, then the website helper at the end.
    Loaded by the last block of js/site.js after the page has finished loading. */
 (function (root) {
   const NS = 'http://www.w3.org/2000/svg';
@@ -163,7 +163,7 @@
 
   let uid = 0;
   function create(host, opt = {}) {
-    const id = 'pico' + (++uid), $ = k => svg.querySelector(`[data-p="${k}"]`);
+    const id = 'huby' + (++uid), $ = k => svg.querySelector(`[data-p="${k}"]`);
     const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const st = { expression: opt.expression || 'calm', outfit: opt.outfit || 'none', color: opt.color || 'sky', n: opt.n || 3, spring: opt.spring ?? .6 };
 
@@ -210,7 +210,7 @@
       set('body', { fill: c[1] }); set('light', { fill: c[0] }); set('sheen', { fill: c[2] }); set('feet', { fill: c[1] });
       for (const s of ['L', 'R']) { set('mitt' + s, { fill: c[0] }); set('shine' + s, { fill: c[2] }); set('armLine' + s, { stroke: (o.sleeve || [c[1]])[0] }); }
       sp.ax.to = o.ant[0]; sp.ay.to = o.ant[1];
-      svg.setAttribute('aria-label', `Pico the mascot, ${(EXPRESSIONS[st.expression] || EXPRESSIONS.calm).label.toLowerCase()}, outfit: ${o.label.toLowerCase()}`);
+      svg.setAttribute('aria-label', `Huby the mascot, ${(EXPRESSIONS[st.expression] || EXPRESSIONS.calm).label.toLowerCase()}, outfit: ${o.label.toLowerCase()}`);
     }
     function shape() { const d = superellipse(A, B, st.n); set('body', { d }); set('light', { d }); set('clip', { d }); }
     function aim() { const t = targetsOf(mood || st.expression); for (const k in t) sp[k].to = t[k]; }
@@ -346,7 +346,7 @@
     shape(); dress(); settle();
     if (!quiet) {
       if (opt.follow !== false) on(window, 'pointermove', e => { const r = svg.getBoundingClientRect(); api.look((e.clientX - r.left - r.width / 2) / 320, (e.clientY - r.top - r.height * .62) / 260); });
-      // drag to pick Pico up, tap to tickle
+      // drag to pick Huby up, tap to tickle
       if (opt.drag !== false) {
       P.root.style.cursor = 'grab'; P.root.style.touchAction = 'none';
       on(P.root, 'pointerdown', e => { held = { px: e.clientX, py: e.clientY, k: 440 / svg.getBoundingClientRect().width, dx: 0, dy: 0, moved: false }; e.preventDefault(); });
@@ -360,10 +360,10 @@
     return api;
   }
 
-  root.Pico = { create, EXPRESSIONS, OUTFITS, COLORS };
+  root.Huby = { create, EXPRESSIONS, OUTFITS, COLORS };
 })(window);
 
-/* ---------- Pico on mrcodershub.com: the helper in the bottom-right corner, beside the WhatsApp button ----------
+/* ---------- Huby on mrcodershub.com: the helper in the bottom-right corner, beside the WhatsApp button ----------
  * Settings are here. To switch him off, delete the last block of js/site.js.
  */
 {
@@ -372,80 +372,80 @@ const OUTFIT = new Date() < FESTIVE_UNTIL ? 'festive' : 'crew';
 const root = document.currentScript.src.replace(/js\/mascot\.js.*$/, '');
 const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
 const students = /internship|student|careers/.test(location.pathname);
-const HELLO = students ? "Hi, I'm Pico! Looking for an internship or project?"
-  : page === 'portfolio' ? "Hi, I'm Pico! Want a website like these?"
-  : page === 'contact' ? "Hi, I'm Pico! Send us your idea. We'd love to hear it."
-  : "Hi, I'm Pico! Planning a website or app?";
+const HELLO = students ? "Hi, I'm Huby! Looking for an internship or project?"
+  : page === 'portfolio' ? "Hi, I'm Huby! Want a website like these?"
+  : page === 'contact' ? "Hi, I'm Huby! Send us your idea. We'd love to hear it."
+  : "Hi, I'm Huby! Planning a website or app?";
 const LINKS = students
   ? [['Apply now', 'careers.html#apply'], ['Internship programme', 'internship-in-chennai.html'], ['Student projects', 'student-projects-chennai.html']]
   : [['Hire us', 'contact.html#consult'], ['See our work', 'portfolio.html'], ['Internships & projects', 'internship-in-chennai.html']];
 const store = { get(s, k) { try { return window[s].getItem(k); } catch { return null; } }, set(s, k) { try { window[s].setItem(k, '1'); } catch { /* private mode */ } } };
 
-if (!document.querySelector('.pico')) {
+if (!document.querySelector('.huby')) {
 const css = document.createElement('style');
 css.textContent = `
-.pico{position:fixed;right:84px;bottom:14px;z-index:28;font:500 15px/1.45 var(--b,system-ui,sans-serif);color:#0d1b2e;transition:opacity .3s,visibility .3s,transform .5s cubic-bezier(.3,1.4,.5,1)}
-.pico.pico.held{z-index:60;transition:none}.pico.held .pico-btn{cursor:grabbing}
-.wa:hover~.pico:not(.moved),.wa:focus-visible~.pico:not(.moved){transform:translateX(-126px)}
-.pico.away{opacity:0;visibility:hidden}
-.pico.gone{display:none}
-.pico-back{position:fixed;right:0;bottom:92px;z-index:28;display:flex;align-items:center;height:44px;padding:0 8px 0 10px;border:0;border-radius:16px 0 0 16px;background:#0b2a4f;color:#fff;font:600 14px var(--h,system-ui,sans-serif);cursor:pointer;box-shadow:0 12px 26px -10px rgba(11,42,79,.6)}
-.pico-back[hidden]{display:none}
-.pico-back svg{width:30px;height:20px;flex:none}
-.pico-back span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s,margin .35s}
-.pico-back.tell span,.pico-back:hover span,.pico-back:focus-visible span{max-width:130px;margin-right:8px}
-.pico-back:focus-visible{outline:3px solid #f7860a;outline-offset:2px}
-.pico-btn{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:block;width:72px;height:95px;padding:0;border:0;background:none;cursor:grab;-webkit-tap-highlight-color:transparent;border-radius:24px}
-.pico-btn:focus-visible,.pico-box a:focus-visible,.pico-box button:focus-visible{outline:3px solid #0063a8;outline-offset:2px}
-.pico-btn svg{display:block;width:100%;height:100%;pointer-events:none}
-.pico-box{position:absolute;width:max-content;max-width:min(276px,calc(100vw - 28px));padding:14px 16px;background:#fff;border:1px solid #e3e8ef;border-radius:20px;box-shadow:0 24px 50px -18px rgba(11,42,79,.45);opacity:0;visibility:hidden;transform:scale(.9);transform-origin:50% 100%;transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1),visibility .2s}
-.pico.say .pico-box,.pico.open .pico-box{opacity:1;visibility:visible;transform:none}
-.pico-box p{margin:0;padding-right:28px;font:600 16px/1.35 var(--h,system-ui,sans-serif);color:#0b2a4f}
-.pico-links{display:none;gap:8px;margin-top:14px}
-.pico.open .pico-links{display:grid}
-.pico.open .pico-box{width:min(276px,calc(100vw - 28px));padding:16px;max-height:calc(100vh - 16px);overflow-y:auto}
-.pico.moved,.pico.open{z-index:45}
-.pico-links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#f3f6fa;color:#0b2a4f;font-weight:600;text-decoration:none}
-.pico-links a:first-child{background:#0b2a4f;color:#fff}
-.pico-links a.pico-wa{background:#1f8f4e;color:#fff}
-.pico-links a svg{width:20px;height:20px}
-.pico-links a:hover{filter:brightness(.94)}
-.pico-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:#5a6679;cursor:pointer;border-radius:50%}
-.pico-hide,.pico-home{display:none;width:100%;min-height:44px;margin:4px 0 -10px;border:0;background:none;color:#5a6679;font:500 14px var(--b,system-ui,sans-serif);cursor:pointer}
-.pico.open .pico-hide,.pico.open .pico-home:not([hidden]){display:block}
-@media(max-width:700px){.pico{right:80px;bottom:16px}.pico-btn{width:60px;height:79px}}
-@media(prefers-reduced-motion:reduce){.pico,.pico-box,.pico-back span{transition:none}}
-@media print{.pico,.pico-back{display:none}}`;
+.huby{position:fixed;right:84px;bottom:14px;z-index:28;font:500 15px/1.45 var(--b,system-ui,sans-serif);color:#0d1b2e;transition:opacity .3s,visibility .3s,transform .5s cubic-bezier(.3,1.4,.5,1)}
+.huby.huby.held{z-index:60;transition:none}.huby.held .huby-btn{cursor:grabbing}
+.wa:hover~.huby:not(.moved),.wa:focus-visible~.huby:not(.moved){transform:translateX(-126px)}
+.huby.away{opacity:0;visibility:hidden}
+.huby.gone{display:none}
+.huby-back{position:fixed;right:0;bottom:92px;z-index:28;display:flex;align-items:center;height:44px;padding:0 8px 0 10px;border:0;border-radius:16px 0 0 16px;background:#0b2a4f;color:#fff;font:600 14px var(--h,system-ui,sans-serif);cursor:pointer;box-shadow:0 12px 26px -10px rgba(11,42,79,.6)}
+.huby-back[hidden]{display:none}
+.huby-back svg{width:30px;height:20px;flex:none}
+.huby-back span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s,margin .35s}
+.huby-back.tell span,.huby-back:hover span,.huby-back:focus-visible span{max-width:130px;margin-right:8px}
+.huby-back:focus-visible{outline:3px solid #f7860a;outline-offset:2px}
+.huby-btn{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:block;width:72px;height:95px;padding:0;border:0;background:none;cursor:grab;-webkit-tap-highlight-color:transparent;border-radius:24px}
+.huby-btn:focus-visible,.huby-box a:focus-visible,.huby-box button:focus-visible{outline:3px solid #0063a8;outline-offset:2px}
+.huby-btn svg{display:block;width:100%;height:100%;pointer-events:none}
+.huby-box{position:absolute;width:max-content;max-width:min(276px,calc(100vw - 28px));padding:14px 16px;background:#fff;border:1px solid #e3e8ef;border-radius:20px;box-shadow:0 24px 50px -18px rgba(11,42,79,.45);opacity:0;visibility:hidden;transform:scale(.9);transform-origin:50% 100%;transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1),visibility .2s}
+.huby.say .huby-box,.huby.open .huby-box{opacity:1;visibility:visible;transform:none}
+.huby-box p{margin:0;padding-right:28px;font:600 16px/1.35 var(--h,system-ui,sans-serif);color:#0b2a4f}
+.huby-links{display:none;gap:8px;margin-top:14px}
+.huby.open .huby-links{display:grid}
+.huby.open .huby-box{width:min(276px,calc(100vw - 28px));padding:16px;max-height:calc(100vh - 16px);overflow-y:auto}
+.huby.moved,.huby.open{z-index:45}
+.huby-links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#f3f6fa;color:#0b2a4f;font-weight:600;text-decoration:none}
+.huby-links a:first-child{background:#0b2a4f;color:#fff}
+.huby-links a.huby-wa{background:#1f8f4e;color:#fff}
+.huby-links a svg{width:20px;height:20px}
+.huby-links a:hover{filter:brightness(.94)}
+.huby-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:#5a6679;cursor:pointer;border-radius:50%}
+.huby-hide,.huby-home{display:none;width:100%;min-height:44px;margin:4px 0 -10px;border:0;background:none;color:#5a6679;font:500 14px var(--b,system-ui,sans-serif);cursor:pointer}
+.huby.open .huby-hide,.huby.open .huby-home:not([hidden]){display:block}
+@media(max-width:700px){.huby{right:80px;bottom:16px}.huby-btn{width:60px;height:79px}}
+@media(prefers-reduced-motion:reduce){.huby,.huby-box,.huby-back span{transition:none}}
+@media print{.huby,.huby-back{display:none}}`;
 document.head.append(css);
 
 const box = document.createElement('div');
-box.className = 'pico';
+box.className = 'huby';
 const wa = (window.MRCH && window.MRCH.wa) || '919360739559';
 const icon = document.querySelector('.wa svg');
-box.innerHTML = `<div class="pico-box" id="picoBox"><p></p><button type="button" class="pico-x" aria-label="Close message"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="pico-links"></div><button type="button" class="pico-home" hidden>Move Pico back to the corner</button><button type="button" class="pico-hide">Hide Pico for now</button></div><button type="button" class="pico-btn" aria-label="Pico, the MR Coders Hub helper: open quick links, or drag to move" aria-expanded="false" aria-controls="picoBox"></button>`;
-const q = (s) => box.querySelector(s), btn = q('.pico-btn'), links = q('.pico-links');
+box.innerHTML = `<div class="huby-box" id="hubyBox"><p></p><button type="button" class="huby-x" aria-label="Close message"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="huby-links"></div><button type="button" class="huby-home" hidden>Move Huby back to the corner</button><button type="button" class="huby-hide">Hide Huby for now</button></div><button type="button" class="huby-btn" aria-label="Huby, the MR Coders Hub helper: open quick links, or drag to move" aria-expanded="false" aria-controls="hubyBox"></button>`;
+const q = (s) => box.querySelector(s), btn = q('.huby-btn'), links = q('.huby-links');
 q('p').textContent = HELLO;
 for (const [t, href] of LINKS) { const a = document.createElement('a'); a.href = root + href; a.textContent = t; links.append(a); }
 const w = document.createElement('a');
-w.className = 'pico-wa'; w.target = '_blank'; w.rel = 'noopener';
+w.className = 'huby-wa'; w.target = '_blank'; w.rel = 'noopener';
 w.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hi MR Coders Hub, I have a question');
 if (icon) w.append(icon.cloneNode(true));
 w.append('WhatsApp us'); links.append(w);
 document.body.append(box);
 
-const pico = window.Pico.create(btn, { expression: 'calm', outfit: OUTFIT, color: 'brand', view: '100 104 240 316', drag: false, limbs: false });
-pico.svg.style.overflow = 'visible';
-pico.svg.setAttribute('aria-hidden', 'true');
+const huby = window.Huby.create(btn, { expression: 'calm', outfit: OUTFIT, color: 'brand', view: '100 104 240 316', drag: false, limbs: false });
+huby.svg.style.overflow = 'visible';
+huby.svg.setAttribute('aria-hidden', 'true');
 
 let calm = 0, hush = 0, hidden = false, moved = false, mood = 'calm', drag = null, noClick = false;
-const line = q('.pico-box p');
+const line = q('.huby-box p');
 const clampTo = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
 const isOpen = () => box.classList.contains('open');
-const feel = (name, ms) => { clearTimeout(calm); mood = name; pico.express(name); if (ms) calm = setTimeout(() => { mood = 'calm'; pico.express('calm'); }, ms); };
+const feel = (name, ms) => { clearTimeout(calm); mood = name; huby.express(name); if (ms) calm = setTimeout(() => { mood = 'calm'; huby.express('calm'); }, ms); };
 
 // Messages float above him. The menu opens on his right, or on his left near the right edge.
 // On phones, where neither side has room, it goes above or below, and never over him.
-const bubble = q('.pico-box');
+const bubble = q('.huby-box');
 const place = () => {
 const r = btn.getBoundingClientRect(), W = bubble.offsetWidth, H = bubble.offsetHeight, vw = document.documentElement.clientWidth, vh = innerHeight, w = r.width, h = r.height;
 let px = r.left, x = clampTo(px + w / 2 - W / 2, 14, vw - 14 - W), y = r.top - H - 10, from = '50% 100%';
@@ -471,23 +471,23 @@ hush = setTimeout(() => box.classList.remove('say'), ms);
 const open = (on) => {
 clearTimeout(hush); box.classList.remove('say'); box.classList.toggle('open', on);
 btn.setAttribute('aria-expanded', String(on));
-if (on) { line.textContent = HELLO; place(); feel('happy'); pico.act('hop'); } else { feel('calm'); reset(); }
+if (on) { line.textContent = HELLO; place(); feel('happy'); huby.act('hop'); } else { feel('calm'); reset(); }
 };
 
 /* moving him: x and y are 0..1 of the free space, so he keeps his spot when the window changes size */
-const home = q('.pico-home');
+const home = q('.huby-home');
 const free = () => [Math.max(1, document.documentElement.clientWidth - btn.offsetWidth - 8), Math.max(1, innerHeight - btn.offsetHeight - 8)];
 let spot = null;
 const show = () => { if (!spot) return; const [fx, fy] = free(); box.style.cssText = `left:${4 + spot[0] * fx}px;top:${4 + spot[1] * fy}px;right:auto;bottom:auto`; };
 const moveTo = (x, y) => { const [fx, fy] = free(); spot = [clampTo((x - 4) / fx, 0, 1), clampTo((y - 4) / fy, 0, 1)]; moved = true; box.classList.add('moved'); box.classList.remove('away'); home.hidden = false; show(); };
-const remember = () => { try { localStorage.setItem('picoSpot', JSON.stringify(spot)); } catch { /* private mode */ } };
+const remember = () => { try { localStorage.setItem('hubySpot', JSON.stringify(spot)); } catch { /* private mode */ } };
 // never leave him covering the WhatsApp button
 const clearWa = () => {
 const el = document.querySelector('.wa'); if (!el) return;
 const a = el.getBoundingClientRect(), r = btn.getBoundingClientRect();
 if (r.right > a.right - 58 && r.left < a.right && r.bottom > a.top && r.top < a.bottom) moveTo(a.right - 58 - r.width - 8, r.top);
 };
-try { const s = JSON.parse(localStorage.getItem('picoSpot')); if (Array.isArray(s) && s.length === 2 && s.every((v) => v >= 0 && v <= 1)) { const [fx, fy] = free(); moveTo(4 + s[0] * fx, 4 + s[1] * fy); clearWa(); } } catch { /* nothing saved */ }
+try { const s = JSON.parse(localStorage.getItem('hubySpot')); if (Array.isArray(s) && s.length === 2 && s.every((v) => v >= 0 && v <= 1)) { const [fx, fy] = free(); moveTo(4 + s[0] * fx, 4 + s[1] * fy); clearWa(); } } catch { /* nothing saved */ }
 const reset = () => { if (spot) show(); else box.style.cssText = ''; };
 addEventListener('resize', () => { reset(); if (isOpen()) place(); });
 
@@ -513,13 +513,13 @@ if (!drag.dizzy && drag.turns.length >= 5) { drag.dizzy = true; feel('dizzy'); s
 }
 drag.lx = e.clientX;
 moveTo(e.clientX - drag.ox, e.clientY - drag.oy);
-pico.push(dx);
+huby.push(dx);
 if (box.classList.contains('say')) place();
 });
 const drop = (e) => {
 if (!drag || e.pointerId !== drag.id) return;
 const d = drag; drag = null; if (!d.on) return;
-noClick = true; box.classList.remove('held'); clearWa(); remember(); pico.squish();
+noClick = true; box.classList.remove('held'); clearWa(); remember(); huby.squish();
 if (d.dizzy) feel('dizzy', 2600);
 else { const n = Math.floor(Math.random() * 3); feel(['happy', 'inLove', 'starry'][n], 3000); say(['Nice spot!', 'I love it here!', 'Great view from here!'][n], 2200); }
 };
@@ -530,7 +530,7 @@ btn.addEventListener('dragstart', (e) => e.preventDefault());
 // arrow keys move him too
 btn.addEventListener('keydown', (e) => {
 const k = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key]; if (!k) return;
-e.preventDefault(); const r = btn.getBoundingClientRect(); moveTo(r.left + k[0], r.top + k[1]); pico.push(k[0]); remember();
+e.preventDefault(); const r = btn.getBoundingClientRect(); moveTo(r.left + k[0], r.top + k[1]); huby.push(k[0]); remember();
 if (mood !== 'surprised') feel('surprised', 900);
 });
 
@@ -539,25 +539,25 @@ let taps = [];
 btn.addEventListener('click', (e) => {
 if (noClick) { noClick = false; return; }
 taps = [...taps.filter((t) => e.timeStamp - t < 1800), e.timeStamp];
-if (taps.length >= 4) { taps = []; if (isOpen()) open(false); feel('laughing', 2400); pico.squish(); say('Hey, that tickles!', 2200); return; }
+if (taps.length >= 4) { taps = []; if (isOpen()) open(false); feel('laughing', 2400); huby.squish(); say('Hey, that tickles!', 2200); return; }
 open(!isOpen());
 });
-home.addEventListener('click', () => { open(false); spot = null; moved = false; box.style.cssText = ''; box.classList.remove('moved'); home.hidden = true; try { localStorage.removeItem('picoSpot'); } catch { /* private mode */ } feel('winking', 1800); });
-q('.pico-x').addEventListener('click', () => open(false));
+home.addEventListener('click', () => { open(false); spot = null; moved = false; box.style.cssText = ''; box.classList.remove('moved'); home.hidden = true; try { localStorage.removeItem('hubySpot'); } catch { /* private mode */ } feel('winking', 1800); });
+q('.huby-x').addEventListener('click', () => open(false));
 
 // hiding leaves a small tab with his eyes at the screen edge, which brings him back
 const back = document.createElement('button');
-back.type = 'button'; back.className = 'pico-back'; back.hidden = true; back.setAttribute('aria-label', 'Bring Pico back');
-back.innerHTML = '<span>Bring Pico back</span><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="1" y="1" width="28" height="18" rx="8" fill="#0d0f18" stroke="#4fa9f0" stroke-width="2"/><rect x="8" y="5.5" width="4.5" height="9" rx="2.2" fill="#bef4ff"/><rect x="17.5" y="5.5" width="4.5" height="9" rx="2.2" fill="#bef4ff"/></svg>';
+back.type = 'button'; back.className = 'huby-back'; back.hidden = true; back.setAttribute('aria-label', 'Bring Huby back');
+back.innerHTML = '<span>Bring Huby back</span><svg viewBox="0 0 30 20" aria-hidden="true"><rect x="1" y="1" width="28" height="18" rx="8" fill="#0d0f18" stroke="#4fa9f0" stroke-width="2"/><rect x="8" y="5.5" width="4.5" height="9" rx="2.2" fill="#bef4ff"/><rect x="17.5" y="5.5" width="4.5" height="9" rx="2.2" fill="#bef4ff"/></svg>';
 document.body.append(back);
-const hide = () => { hidden = true; if (isOpen()) open(false); clearTimeout(calm); clearTimeout(hush); box.classList.remove('say'); box.classList.add('gone'); back.hidden = false; pico.pause(); };
-q('.pico-hide').addEventListener('click', () => { hide(); store.set('sessionStorage', 'picoHidden'); back.focus({ preventScroll: true }); back.classList.add('tell'); setTimeout(() => back.classList.remove('tell'), 4000); });
+const hide = () => { hidden = true; if (isOpen()) open(false); clearTimeout(calm); clearTimeout(hush); box.classList.remove('say'); box.classList.add('gone'); back.hidden = false; huby.pause(); };
+q('.huby-hide').addEventListener('click', () => { hide(); store.set('sessionStorage', 'hubyHidden'); back.focus({ preventScroll: true }); back.classList.add('tell'); setTimeout(() => back.classList.remove('tell'), 4000); });
 back.addEventListener('click', () => {
-hidden = false; try { sessionStorage.removeItem('picoHidden'); } catch { /* private mode */ }
-back.hidden = true; box.classList.remove('gone', 'away'); reset(); pico.resume();
-btn.focus({ preventScroll: true }); feel('happy', 3000); pico.act('hop'); say("I'm back!", 2400); awake();
+hidden = false; try { sessionStorage.removeItem('hubyHidden'); } catch { /* private mode */ }
+back.hidden = true; box.classList.remove('gone', 'away'); reset(); huby.resume();
+btn.focus({ preventScroll: true }); feel('happy', 3000); huby.act('hop'); say("I'm back!", 2400); awake();
 });
-if (store.get('sessionStorage', 'picoHidden')) hide();
+if (store.get('sessionStorage', 'hubyHidden')) hide();
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { open(false); btn.focus(); } });
 document.addEventListener('click', (e) => { if (isOpen() && !box.contains(e.target)) open(false); });
 
@@ -570,7 +570,7 @@ const a = e.target.closest && e.target.closest('.wa,.btn-stu');
 if (a) feel(a.matches('.wa') ? 'inLove' : 'starry', 1600);
 });
 document.addEventListener('focusin', (e) => { if (idleMood() && e.target.matches('form input,form textarea,form select')) feel('thinking', 2600); });
-document.addEventListener('submit', (e) => { if (!hidden && e.target.matches('form[data-wa]')) { feel('starry', 5000); pico.act('flip'); say('Thank you!', 3000); } });
+document.addEventListener('submit', (e) => { if (!hidden && e.target.matches('form[data-wa]')) { feel('starry', 5000); huby.act('flip'); say('Thank you!', 3000); } });
 
 // dozes off after 30 quiet seconds, wakes when something moves
 let nap = 0;
@@ -583,10 +583,10 @@ for (const t of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventLis
 awake();
 
 // says hello once per visit
-if (!store.get('sessionStorage', 'picoHello')) setTimeout(() => {
+if (!store.get('sessionStorage', 'hubyHello')) setTimeout(() => {
 if (hidden || isOpen() || drag || moved) return;
-store.set('sessionStorage', 'picoHello');
-feel('happy', 6000); pico.act('wave'); say(HELLO, 5500);
+store.set('sessionStorage', 'hubyHello');
+feel('happy', 6000); huby.act('wave'); say(HELLO, 5500);
 setTimeout(() => { if (!hidden && !isOpen() && !drag && !moved) { feel('winking', 3500); say('You can drag me anywhere!', 3500); } }, 6200);
 }, 1500);
 
