@@ -490,7 +490,7 @@ chat.home(moved); chat.show(true); dock(); chat.focus();
 let loading = null;
 const load = () => loading || (loading = new Promise((done, fail) => {
 const s = document.createElement('script');
-s.src = root + 'js/huby-chat.js?v=1';
+s.src = root + 'js/huby-chat.js?v=2';
 s.onload = () => {
 chat = window.HubyChat.create({ root, wa, hello: HELLO, start: students ? LINKS.slice(0, 1) : [],
 onClose: () => { open(false); btn.focus(); }, onHome: () => q('.huby-home').click(), onHide: () => q('.huby-hide').click(),

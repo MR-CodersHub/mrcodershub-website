@@ -25,6 +25,8 @@ const TOPICS = {
     a: "I'm Huby, the MR Coders Hub helper. I'm an automated assistant, not a person. For a person, WhatsApp or call the team.", c: [WA, CALL] },
   human: { keys: 'human|real person|talk to someone|talk to a person|speak to|call me|callback|call back|agent|support team|customer care',
     a: `Of course. WhatsApp us, or call ${PHONE} or ${PHONE2}.`, c: [WA, CALL] },
+  founder: { keys: 'founder|co founder|owner|ceo|boss|director|who started|who founded|who owns mr coders|who runs|head of the company|sakthi|sakthivel',
+    a: 'Sakthivel is our Founder.', c: [page('About us', 'about.html'), say('Contact')] },
   about: { keys: 'about|who is mr coders|what is mr coders|company|agency|mr coders hub|what do you do|neenga enna',
     a: 'MR Coders Hub is a digital agency in Avadi, Chennai. We build websites, apps and software, market businesses online, and train students through internships and projects.',
     c: [say('Our services'), say('Our work'), page('About us', 'about.html')] },
