@@ -367,7 +367,7 @@
  * Settings are here. To switch him off, delete the last block of js/site.js.
  */
 {
-const FESTIVE_UNTIL = new Date(2027, 0, 7);            // Christmas hat until 6 January 2027, then the MR Coders Hub hoodie
+const FESTIVE_UNTIL = new Date('2027-01-01T00:00:00+05:30');   // Christmas hat until midnight at the end of 31 December 2026 (IST), then the MR Coders Hub hoodie
 const OUTFIT = new Date() < FESTIVE_UNTIL ? 'festive' : 'crew';
 const root = document.currentScript.src.replace(/js\/mascot\.js.*$/, '');
 const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
