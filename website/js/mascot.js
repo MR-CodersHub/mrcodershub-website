@@ -389,12 +389,12 @@ css.textContent = `
 .pico-btn{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:block;width:72px;height:95px;padding:0;border:0;background:none;cursor:grab;-webkit-tap-highlight-color:transparent;border-radius:24px}
 .pico-btn:focus-visible,.pico-box a:focus-visible,.pico-box button:focus-visible{outline:3px solid #0063a8;outline-offset:2px}
 .pico-btn svg{display:block;width:100%;height:100%;pointer-events:none}
-.pico-box{position:absolute;width:max-content;max-width:min(276px,calc(100vw - 28px));padding:14px 16px;background:#fff;border:1px solid #e3e8ef;border-radius:20px;box-shadow:0 24px 50px -18px rgba(11,42,79,.45);opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);transform-origin:50% 100%;transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1),visibility .2s}
+.pico-box{position:absolute;width:max-content;max-width:min(276px,calc(100vw - 28px));padding:14px 16px;background:#fff;border:1px solid #e3e8ef;border-radius:20px;box-shadow:0 24px 50px -18px rgba(11,42,79,.45);opacity:0;visibility:hidden;transform:scale(.9);transform-origin:50% 100%;transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1),visibility .2s}
 .pico.say .pico-box,.pico.open .pico-box{opacity:1;visibility:visible;transform:none}
 .pico-box p{margin:0;padding-right:28px;font:600 16px/1.35 var(--h,system-ui,sans-serif);color:#0b2a4f}
 .pico-links{display:none;gap:8px;margin-top:14px}
 .pico.open .pico-links{display:grid}
-.pico.open .pico-box{width:min(276px,calc(100vw - 28px));padding:16px}
+.pico.open .pico-box{width:min(276px,calc(100vw - 28px));padding:16px;max-height:calc(100vh - 16px);overflow-y:auto}
 .pico.moved,.pico.open{z-index:45}
 .pico-links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#f3f6fa;color:#0b2a4f;font-weight:600;text-decoration:none}
 .pico-links a:first-child{background:#0b2a4f;color:#fff}
@@ -434,13 +434,25 @@ const clampTo = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
 const isOpen = () => box.classList.contains('open');
 const feel = (name, ms) => { clearTimeout(calm); mood = name; pico.express(name); if (ms) calm = setTimeout(() => { mood = 'calm'; pico.express('calm'); }, ms); };
 
-// keeps the bubble on screen, above or below him, wherever he stands
+// Messages float above him. The menu opens on his right, or on his left near the right edge.
+// On phones, where neither side has room, it goes above or below, and never over him.
 const bubble = q('.pico-box');
 const place = () => {
-const r = btn.getBoundingClientRect(), W = bubble.offsetWidth, H = bubble.offsetHeight, vw = document.documentElement.clientWidth, vh = innerHeight;
-const below = r.top < H + 14 && vh - r.bottom > r.top;
-bubble.style.left = clampTo(r.left + r.width / 2 - W / 2, 14, vw - 14 - W) - r.left + 'px';
-bubble.style.top = clampTo(below ? r.bottom + 8 : r.top - H - 10, 8, vh - 8 - H) - r.top + 'px';
+const r = btn.getBoundingClientRect(), W = bubble.offsetWidth, H = bubble.offsetHeight, vw = document.documentElement.clientWidth, vh = innerHeight, w = r.width, h = r.height;
+let px = r.left, x = clampTo(px + w / 2 - W / 2, 14, vw - 14 - W), y = r.top - H - 10, from = '50% 100%';
+const beside = (right) => { x = right ? px + w + 8 : px - W - 8; y = clampTo(r.top + h / 2 - H / 2, 8, vh - 8 - H); from = right ? '0 50%' : '100% 50%'; };
+const under = () => { y = r.bottom + 8; from = '50% 0'; };
+if (!isOpen()) { if (y < 8) under(); }
+else if (px + w + 8 + W + 8 <= vw) beside(true);
+else if (px - W - 8 >= 8) beside(false);
+else if (y >= 8) { /* above */ }
+else if (r.bottom + 8 + H <= vh - 8) under();
+else { // no room anywhere: he steps to the nearest edge until the menu closes
+const toLeft = px + w / 2 < vw / 2; px = toLeft ? 4 : vw - w - 4;
+box.style.cssText = `left:${px}px;top:${r.top}px;right:auto;bottom:auto`; beside(toLeft);
+}
+bubble.style.transformOrigin = from;
+bubble.style.left = x - px + 'px'; bubble.style.top = y - r.top + 'px';
 };
 const say = (text, ms) => {
 if (isOpen()) return;
@@ -450,14 +462,14 @@ hush = setTimeout(() => box.classList.remove('say'), ms);
 const open = (on) => {
 clearTimeout(hush); box.classList.remove('say'); box.classList.toggle('open', on);
 btn.setAttribute('aria-expanded', String(on));
-if (on) { line.textContent = HELLO; place(); feel('happy'); pico.act('hop'); } else feel('calm');
+if (on) { line.textContent = HELLO; place(); feel('happy'); pico.act('hop'); } else { feel('calm'); reset(); }
 };
 
 /* moving him: x and y are 0..1 of the free space, so he keeps his spot when the window changes size */
 const home = q('.pico-home');
 const free = () => [Math.max(1, document.documentElement.clientWidth - btn.offsetWidth - 8), Math.max(1, innerHeight - btn.offsetHeight - 8)];
 let spot = null;
-const show = () => { if (!spot) return; const [fx, fy] = free(); box.style.cssText = `left:${4 + spot[0] * fx}px;top:${4 + spot[1] * fy}px;right:auto;bottom:auto`; if (isOpen()) place(); };
+const show = () => { if (!spot) return; const [fx, fy] = free(); box.style.cssText = `left:${4 + spot[0] * fx}px;top:${4 + spot[1] * fy}px;right:auto;bottom:auto`; };
 const moveTo = (x, y) => { const [fx, fy] = free(); spot = [clampTo((x - 4) / fx, 0, 1), clampTo((y - 4) / fy, 0, 1)]; moved = true; box.classList.add('moved'); box.classList.remove('away'); home.hidden = false; show(); };
 const remember = () => { try { localStorage.setItem('picoSpot', JSON.stringify(spot)); } catch { /* private mode */ } };
 // never leave him covering the WhatsApp button
@@ -467,7 +479,8 @@ const a = el.getBoundingClientRect(), r = btn.getBoundingClientRect();
 if (r.right > a.right - 58 && r.left < a.right && r.bottom > a.top && r.top < a.bottom) moveTo(a.right - 58 - r.width - 8, r.top);
 };
 try { const s = JSON.parse(localStorage.getItem('picoSpot')); if (Array.isArray(s) && s.length === 2 && s.every((v) => v >= 0 && v <= 1)) { const [fx, fy] = free(); moveTo(4 + s[0] * fx, 4 + s[1] * fy); clearWa(); } } catch { /* nothing saved */ }
-addEventListener('resize', show);
+const reset = () => { if (spot) show(); else box.style.cssText = ''; };
+addEventListener('resize', () => { reset(); if (isOpen()) place(); });
 
 btn.addEventListener('pointerdown', (e) => {
 if (e.button) return;
