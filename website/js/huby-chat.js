@@ -129,6 +129,7 @@ function match(text, last) {
   // "how much?" after talking about the internship means its fees
   if (scores.price && (scores.intern || (student.includes(last) && !scores.website && !scores.app && !scores.software))) id = 'fees';
   else if (scores.time && (scores.intern || student.includes(last))) return { id: 'intern', a: 'The internship lasts 3 months, working on live client projects.', c: TOPICS.intern.c };
+  else if (scores.founder) id = 'founder';
   else if (scores.price) id = 'price';
   else if (scores.time) id = 'time';
   else if (id === 'hello' || id === 'thanks') id = top(['hello', 'thanks']) || id;
