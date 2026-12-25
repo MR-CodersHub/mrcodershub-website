@@ -218,6 +218,7 @@ if (!l.prof) return;
 let had = 0;
 for (let i = 0; i < l.n; i++) { if (l.grip[i] && l.d[i] > 1 && Math.random() < .3) puff(l.x + i * l.step, l.y + l.prof[i], 1, 0, -70); had += l.d[i]; l.d[i] = 0; }
 if (had) { l.quiet = clock + 3; l.touched = true; }
+l.since = null; l.frost = 0;
 }
 function onHuby(l) {
 const box = l.el.parentElement, body = l.el.querySelector('[data-p="body"]');
@@ -227,6 +228,31 @@ l.at = r;
 if (jumped || box.classList.contains('held')) return shake(l);
 if (!l.prof || Math.abs(r.width - l.bw) > 8) measure(l, body, r);
 l.x = r.left + l.ox; l.y = r.top + l.oy; l.on = true;
+// snow left on him for a while creeps over his visor, and he asks to be cleared
+let sum = 0, cols = 0; for (let i = 0; i < l.n; i++) if (l.grip[i] > .5) { sum += l.d[i]; cols++; }
+if (cols && sum / cols > l.max * .5) l.since = l.since ?? clock; else l.since = null;
+l.frost = l.since == null ? 0 : clampN((clock - l.since - 5) / 3, 0, 1);
+if (l.frost > .6 && clock > 17 && clock > (l.askAt || 0) && (l.asks || 0) < 3) { l.asks = (l.asks || 0) + 1; l.askAt = clock + 40; dispatchEvent(new CustomEvent('mrch:snowy')); }
+}
+const visor = (l) => l.el.querySelector('[data-p="visor"]').getBoundingClientRect();
+function drawFrost(l) {
+if (!l.frost) return;
+const v = visor(l), g = cx.createLinearGradient(0, v.top, 0, v.bottom);
+g.addColorStop(0, 'rgba(255,255,255,.96)'); g.addColorStop(.5, 'rgba(232,243,252,.8)'); g.addColorStop(1, 'rgba(210,230,248,.25)');
+cx.save(); cx.globalAlpha = l.frost; cx.beginPath();
+if (cx.roundRect) cx.roundRect(v.left, v.top, v.width, v.height, v.height * .46); else cx.rect(v.left, v.top, v.width, v.height);
+cx.clip(); cx.fillStyle = g; cx.fillRect(v.left, v.top, v.width, v.height);
+cx.fillStyle = '#fff';
+for (let i = 0; i < 22; i++) { cx.beginPath(); cx.arc(v.left + (i * .618 % 1) * v.width, v.top + (.35 + (i * .755 % 1) * .65) * v.height, 1 + i % 3, 0, TAU); cx.fill(); }
+cx.restore();
+}
+// the visitor brushed him: clear his visor too, and let him say thanks
+function brushed(l, x, y, reach, gone) {
+if (l.frost) { const v = visor(l); if (x > v.left - reach && x < v.right + reach && y > v.top - reach && y < v.bottom + reach) { for (let i = 0; i < l.n; i++) { gone += l.d[i]; l.d[i] = 0; } puff(x, y, 14, 0, -90); } }
+if (!gone) return;
+l.since = null; l.frost = 0; l.quiet = clock + 5; l.touched = true;
+l.got = clock - (l.gotAt || 0) < 1.5 ? l.got + gone : gone; l.gotAt = clock;
+if (l.got > 25 && clock > (l.thanked || 0)) { l.thanked = clock + 8; l.askAt = clock + 25; l.got = 0; dispatchEvent(new CustomEvent('mrch:cleared')); }
 }
 // where the page is right now: settled snow follows every scroll, hover and slide
 function look() {
@@ -327,7 +353,8 @@ for (let i = at(l, x - reach), z = at(l, x + reach); i <= z; i++) {
 const o = i * l.step, X = l.x + o, b = l.y + curve(l, o), h = l.d[i] * hold(l, o); if (h < .3 || y < b - h - reach || y > b + reach * .9) continue;
 l.d[i] = 0; gone += h; if (Math.random() < .35) puff(X, b - h, 1, clampN(mouse.vx, -300, 300) * .4, -40);
 }
-if (gone) { l.quiet = clock + (l.kind === 'bot' ? 5 : 12); l.touched = true; }          // stays clean for a while; only falling flakes settle there again
+if (l.kind === 'bot') { brushed(l, x, y, reach, gone); continue; }
+if (gone) { l.quiet = clock + 12; l.touched = true; }          // stays clean for a while; only falling flakes settle there again
 }
 }
 function plough(x0, x1, y) {
@@ -500,7 +527,7 @@ if (gust) { if ((gust.t += dt) > gust.dur) { gust = null; nextGust = rnd(...SEAS
 
 cx.setTransform(D, 0, 0, D, 0, 0); cx.clearRect(0, 0, W, H);
 settle(dt); moveBalls(dt);
-ledges.forEach((l, i) => { if (l.on) showSnow(l, i); });
+ledges.forEach((l, i) => { if (l.on) { if (l.kind === 'bot') drawFrost(l); showSnow(l, i); } });
 drawSnow(ground);
 for (let i = 0; i < flakes.length; i++) {
 let f = flakes[i];

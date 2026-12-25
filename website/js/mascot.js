@@ -565,6 +565,7 @@ if (mood !== 'surprised') feel('surprised', 900);
 let taps = [];
 btn.addEventListener('click', (e) => {
 if (noClick) { noClick = false; return; }
+if (touching && e.detail && performance.now() - cleaned < 700) return;      // a tap that brushed snow off should not open the chat
 taps = [...taps.filter((t) => e.timeStamp - t < 1800), e.timeStamp];
 if (taps.length >= 4) { taps = []; if (isOpen()) open(false); feel('laughing', 2400); huby.squish(); say('Hey, that tickles!', 2200); return; }
 open(!(isOpen() || wanted));
@@ -599,6 +600,11 @@ if (a) feel(a.matches('.wa') ? 'inLove' : 'starry', 1600);
 document.addEventListener('focusin', (e) => { if (idleMood() && e.target.matches('form input,form textarea,form select') && !(chat && chat.el.contains(e.target))) feel('thinking', 2600); });
 document.addEventListener('submit', (e) => { if (!hidden && e.target.matches('form[data-wa]')) { feel('starry', 5000); huby.act('flip'); say('Thank you!', 3000); } });
 
+// winter: snow on his visor (js/winter.js)
+let cleaned = -1e4, touching = false;
+btn.addEventListener('pointerdown', (e) => { touching = e.pointerType === 'touch'; }, true);
+addEventListener('mrch:snowy', () => { if (!hidden && !isOpen() && !drag) { feel('sad', 5000); say("Brr, I can't see! Please brush the snow off me.", 5000); } });
+addEventListener('mrch:cleared', () => { cleaned = performance.now(); if (!hidden && !isOpen() && !(drag && drag.on)) { feel('inLove', 3200); huby.act('hop'); say('Thank you! Now I can see clearly.', 3200); } });
 addEventListener('mrch:snowman', () => { if (!hidden && !isOpen() && !drag) { feel('starry', 4500); huby.act('hop'); say('Wow, you built a snowman!', 3600); } });
 
 // dozes off after 30 quiet seconds, wakes when something moves
