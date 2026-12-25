@@ -295,7 +295,7 @@
       const dx = sp.x.v - pvx, dvy = vy - pvy, dr = sp.lean.v - pr;
       sp.sway.v -= dx * .9 + dr * 1.7; sp.bob.v -= clamp(dvy, -300, 300) * .28;
       sp.hatR.v -= dr * .35; sp.hatY.v -= clamp(dvy, -300, 300) * .2; sp.cape.v -= dx * .3 + dr * .6;
-      sp.sway.x = clamp(sp.sway.x, -48, 48); sp.bob.x = clamp(sp.bob.x, -22, 30); if (sp.hatY.x > 5) { sp.hatY.x = 5; sp.hatY.v *= -.3; }
+      sp.sway.x = clamp(sp.sway.x, -48, 48); sp.bob.x = clamp(sp.bob.x, -22, 30); sp.hatR.x = clamp(sp.hatR.x, -7, 7); sp.lean.x = clamp(sp.lean.x, -30, 30); if (sp.hatY.x > 5) { sp.hatY.x = 5; sp.hatY.v *= -.3; }
 
       if ((nextBlink -= dt) < 0) { const q = -nextBlink / .17; blink = q < 1 ? s(q * Math.PI) : 0; if (q >= 1) nextBlink = Math.random() < .2 ? .08 : 1.8 + Math.random() * 3; }
 
