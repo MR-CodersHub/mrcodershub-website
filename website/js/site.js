@@ -436,3 +436,12 @@ mini.addEventListener('click', () => tkt.scrollIntoView({ behavior: 'smooth', bl
 if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => mini.classList.toggle('away', e.isIntersecting)).observe(tkt);
 }
 }
+{
+// Pico the mascot (js/mascot.js), loaded last so the page is never slowed down
+const me = document.querySelector('script[src*="js/site.js"]');
+if (me) addEventListener('load', () => setTimeout(() => {
+const s = document.createElement('script');
+s.src = me.src.replace(/site\.js.*$/, 'mascot.js?v=1');
+document.body.append(s);
+}, 1500));
+}
