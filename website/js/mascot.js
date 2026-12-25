@@ -334,6 +334,8 @@
       springiness(v) { st.spring = clamp(+v, 0, 1); },
       act(name) { if (quiet) return; if (name === 'hop') launch(520); else { action = { name, t: 0, rot: 0 }; if (name === 'flip') launch(640); } },
       poke() { if (quiet) return; mood = 'laughing'; moodEnd = clock + 1.1; clearFx(); aim(); sp.sq.v -= 4.5; sp.sway.v += 260; },
+      push(dx) { if (quiet) return; const v = clamp(dx, -40, 40); sp.lean.v += v * 5; sp.sway.v -= v * 16; sp.hatR.v -= v * 1.5; },
+      squish() { if (!quiet) sp.sq.v -= 4.2; },
       look(x, y1) { sp.lx.to = clamp(x, -1, 1); sp.ly.to = clamp(y1, -1, 1); },
       destroy() { cancelAnimationFrame(raf); off.forEach(u => u()); svg.remove(); }
     };
@@ -381,24 +383,27 @@ if (!store.get('sessionStorage', 'picoHidden') && !document.querySelector('.pico
 const css = document.createElement('style');
 css.textContent = `
 .pico{position:fixed;right:84px;bottom:14px;z-index:28;font:500 15px/1.45 var(--b,system-ui,sans-serif);color:#0d1b2e;transition:opacity .3s,visibility .3s,transform .5s cubic-bezier(.3,1.4,.5,1)}
-.wa:hover~.pico,.wa:focus-visible~.pico{transform:translateX(-126px)}
+.pico.pico.held{z-index:60;transition:none}.pico.held .pico-btn{cursor:grabbing}
+.wa:hover~.pico:not(.moved),.wa:focus-visible~.pico:not(.moved){transform:translateX(-126px)}
 .pico.away{opacity:0;visibility:hidden}
-.pico-btn{display:block;width:72px;height:95px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:24px}
+.pico-btn{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:block;width:72px;height:95px;padding:0;border:0;background:none;cursor:grab;-webkit-tap-highlight-color:transparent;border-radius:24px}
 .pico-btn:focus-visible,.pico-box a:focus-visible,.pico-box button:focus-visible{outline:3px solid #0063a8;outline-offset:2px}
 .pico-btn svg{display:block;width:100%;height:100%;pointer-events:none}
-.pico-box{position:absolute;right:-66px;bottom:calc(100% + 6px);width:min(276px,calc(100vw - 28px));padding:16px;background:#fff;border:1px solid #e3e8ef;border-radius:20px;box-shadow:0 24px 50px -18px rgba(11,42,79,.45);opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);transform-origin:calc(100% - 105px) 100%;transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1),visibility .2s}
+.pico-box{position:absolute;width:max-content;max-width:min(276px,calc(100vw - 28px));padding:14px 16px;background:#fff;border:1px solid #e3e8ef;border-radius:20px;box-shadow:0 24px 50px -18px rgba(11,42,79,.45);opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);transform-origin:50% 100%;transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1),visibility .2s}
 .pico.say .pico-box,.pico.open .pico-box{opacity:1;visibility:visible;transform:none}
 .pico-box p{margin:0;padding-right:28px;font:600 16px/1.35 var(--h,system-ui,sans-serif);color:#0b2a4f}
 .pico-links{display:none;gap:8px;margin-top:14px}
 .pico.open .pico-links{display:grid}
+.pico.open .pico-box{width:min(276px,calc(100vw - 28px));padding:16px}
+.pico.moved,.pico.open{z-index:45}
 .pico-links a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#f3f6fa;color:#0b2a4f;font-weight:600;text-decoration:none}
 .pico-links a:first-child{background:#0b2a4f;color:#fff}
 .pico-links a.pico-wa{background:#1f8f4e;color:#fff}
 .pico-links a svg{width:20px;height:20px}
 .pico-links a:hover{filter:brightness(.94)}
 .pico-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:#5a6679;cursor:pointer;border-radius:50%}
-.pico-hide{display:none;width:100%;min-height:44px;margin:4px 0 -10px;border:0;background:none;color:#5a6679;font:500 14px var(--b,system-ui,sans-serif);cursor:pointer}
-.pico.open .pico-hide{display:block}
+.pico-hide,.pico-home{display:none;width:100%;min-height:44px;margin:4px 0 -10px;border:0;background:none;color:#5a6679;font:500 14px var(--b,system-ui,sans-serif);cursor:pointer}
+.pico.open .pico-hide,.pico.open .pico-home:not([hidden]){display:block}
 @media(max-width:700px){.pico{right:80px;bottom:16px}.pico-btn{width:60px;height:79px}}
 @media(prefers-reduced-motion:reduce){.pico,.pico-box{transition:none}}
 @media print{.pico{display:none}}`;
@@ -408,7 +413,7 @@ const box = document.createElement('div');
 box.className = 'pico';
 const wa = (window.MRCH && window.MRCH.wa) || '919360739559';
 const icon = document.querySelector('.wa svg');
-box.innerHTML = `<div class="pico-box" id="picoBox"><p></p><button type="button" class="pico-x" aria-label="Close message"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="pico-links"></div><button type="button" class="pico-hide">Hide Pico for now</button></div><button type="button" class="pico-btn" aria-label="Pico, the MR Coders Hub helper: open quick links" aria-expanded="false" aria-controls="picoBox"></button>`;
+box.innerHTML = `<div class="pico-box" id="picoBox"><p></p><button type="button" class="pico-x" aria-label="Close message"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="pico-links"></div><button type="button" class="pico-home" hidden>Move Pico back to the corner</button><button type="button" class="pico-hide">Hide Pico for now</button></div><button type="button" class="pico-btn" aria-label="Pico, the MR Coders Hub helper: open quick links, or drag to move" aria-expanded="false" aria-controls="picoBox"></button>`;
 const q = (s) => box.querySelector(s), btn = q('.pico-btn'), links = q('.pico-links');
 q('p').textContent = HELLO;
 for (const [t, href] of LINKS) { const a = document.createElement('a'); a.href = root + href; a.textContent = t; links.append(a); }
@@ -423,32 +428,135 @@ const pico = window.Pico.create(btn, { expression: 'calm', outfit: OUTFIT, color
 pico.svg.style.overflow = 'visible';
 pico.svg.setAttribute('aria-hidden', 'true');
 
-let calm = 0;
-const feel = (name, ms) => { clearTimeout(calm); pico.express(name); if (ms) calm = setTimeout(() => pico.express('calm'), ms); };
-const open = (on) => {
-box.classList.toggle('open', on); box.classList.remove('say');
-btn.setAttribute('aria-expanded', String(on));
-if (on) { feel('happy'); pico.act('hop'); } else feel('calm');
+let calm = 0, hush = 0, hidden = false, moved = false, mood = 'calm', drag = null, noClick = false;
+const line = q('.pico-box p');
+const clampTo = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
+const isOpen = () => box.classList.contains('open');
+const feel = (name, ms) => { clearTimeout(calm); mood = name; pico.express(name); if (ms) calm = setTimeout(() => { mood = 'calm'; pico.express('calm'); }, ms); };
+
+// keeps the bubble on screen, above or below him, wherever he stands
+const bubble = q('.pico-box');
+const place = () => {
+const r = btn.getBoundingClientRect(), W = bubble.offsetWidth, H = bubble.offsetHeight, vw = document.documentElement.clientWidth, vh = innerHeight;
+const below = r.top < H + 14 && vh - r.bottom > r.top;
+bubble.style.left = clampTo(r.left + r.width / 2 - W / 2, 14, vw - 14 - W) - r.left + 'px';
+bubble.style.top = clampTo(below ? r.bottom + 8 : r.top - H - 10, 8, vh - 8 - H) - r.top + 'px';
 };
-btn.addEventListener('click', () => open(!box.classList.contains('open')));
+const say = (text, ms) => {
+if (isOpen()) return;
+clearTimeout(hush); line.textContent = text; box.classList.add('say'); place();
+hush = setTimeout(() => box.classList.remove('say'), ms);
+};
+const open = (on) => {
+clearTimeout(hush); box.classList.remove('say'); box.classList.toggle('open', on);
+btn.setAttribute('aria-expanded', String(on));
+if (on) { line.textContent = HELLO; place(); feel('happy'); pico.act('hop'); } else feel('calm');
+};
+
+/* moving him: x and y are 0..1 of the free space, so he keeps his spot when the window changes size */
+const home = q('.pico-home');
+const free = () => [Math.max(1, document.documentElement.clientWidth - btn.offsetWidth - 8), Math.max(1, innerHeight - btn.offsetHeight - 8)];
+let spot = null;
+const show = () => { if (!spot) return; const [fx, fy] = free(); box.style.cssText = `left:${4 + spot[0] * fx}px;top:${4 + spot[1] * fy}px;right:auto;bottom:auto`; if (isOpen()) place(); };
+const moveTo = (x, y) => { const [fx, fy] = free(); spot = [clampTo((x - 4) / fx, 0, 1), clampTo((y - 4) / fy, 0, 1)]; moved = true; box.classList.add('moved'); box.classList.remove('away'); home.hidden = false; show(); };
+const remember = () => { try { localStorage.setItem('picoSpot', JSON.stringify(spot)); } catch { /* private mode */ } };
+// never leave him covering the WhatsApp button
+const clearWa = () => {
+const el = document.querySelector('.wa'); if (!el) return;
+const a = el.getBoundingClientRect(), r = btn.getBoundingClientRect();
+if (r.right > a.right - 58 && r.left < a.right && r.bottom > a.top && r.top < a.bottom) moveTo(a.right - 58 - r.width - 8, r.top);
+};
+try { const s = JSON.parse(localStorage.getItem('picoSpot')); if (Array.isArray(s) && s.length === 2 && s.every((v) => v >= 0 && v <= 1)) { const [fx, fy] = free(); moveTo(4 + s[0] * fx, 4 + s[1] * fy); clearWa(); } } catch { /* nothing saved */ }
+addEventListener('resize', show);
+
+btn.addEventListener('pointerdown', (e) => {
+if (e.button) return;
+noClick = false;
+const r = btn.getBoundingClientRect();
+drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, lx: e.clientX, dir: 0, turns: [], on: false, dizzy: false };
+btn.setPointerCapture(e.pointerId);
+});
+btn.addEventListener('pointermove', (e) => {
+if (!drag || e.pointerId !== drag.id) return;
+if (!drag.on) {
+if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7) return;
+drag.on = true; if (isOpen()) open(false);
+box.classList.add('held'); feel('surprised'); say('Whee!', 1200);
+}
+const dx = e.clientX - drag.lx, dir = Math.sign(dx);
+if (Math.abs(dx) > 3) {
+if (drag.dir && dir !== drag.dir) { drag.turns.push(e.timeStamp); drag.turns = drag.turns.filter((t) => e.timeStamp - t < 1300); }
+drag.dir = dir;
+if (!drag.dizzy && drag.turns.length >= 5) { drag.dizzy = true; feel('dizzy'); say('Whoa, I feel dizzy!', 2200); }
+}
+drag.lx = e.clientX;
+moveTo(e.clientX - drag.ox, e.clientY - drag.oy);
+pico.push(dx);
+if (box.classList.contains('say')) place();
+});
+const drop = (e) => {
+if (!drag || e.pointerId !== drag.id) return;
+const d = drag; drag = null; if (!d.on) return;
+noClick = true; box.classList.remove('held'); clearWa(); remember(); pico.squish();
+if (d.dizzy) feel('dizzy', 2600);
+else { const n = Math.floor(Math.random() * 3); feel(['happy', 'inLove', 'starry'][n], 3000); say(['Nice spot!', 'I love it here!', 'Great view from here!'][n], 2200); }
+};
+btn.addEventListener('pointerup', drop);
+btn.addEventListener('pointercancel', drop);
+btn.addEventListener('dragstart', (e) => e.preventDefault());
+
+// arrow keys move him too
+btn.addEventListener('keydown', (e) => {
+const k = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key]; if (!k) return;
+e.preventDefault(); const r = btn.getBoundingClientRect(); moveTo(r.left + k[0], r.top + k[1]); pico.push(k[0]); remember();
+if (mood !== 'surprised') feel('surprised', 900);
+});
+
+// one tap opens the links, a lot of quick taps tickles him
+let taps = [];
+btn.addEventListener('click', (e) => {
+if (noClick) { noClick = false; return; }
+taps = [...taps.filter((t) => e.timeStamp - t < 1800), e.timeStamp];
+if (taps.length >= 4) { taps = []; if (isOpen()) open(false); feel('laughing', 2400); pico.squish(); say('Hey, that tickles!', 2200); return; }
+open(!isOpen());
+});
+home.addEventListener('click', () => { open(false); spot = null; moved = false; box.style.cssText = ''; box.classList.remove('moved'); home.hidden = true; try { localStorage.removeItem('picoSpot'); } catch { /* private mode */ } feel('winking', 1800); });
 q('.pico-x').addEventListener('click', () => open(false));
-q('.pico-hide').addEventListener('click', () => { store.set('sessionStorage', 'picoHidden'); box.remove(); pico.destroy(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('open')) { open(false); btn.focus(); } });
-document.addEventListener('click', (e) => { if (box.classList.contains('open') && !box.contains(e.target)) open(false); });
+q('.pico-hide').addEventListener('click', () => { hidden = true; store.set('sessionStorage', 'picoHidden'); box.remove(); pico.destroy(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { open(false); btn.focus(); } });
+document.addEventListener('click', (e) => { if (isOpen() && !box.contains(e.target)) open(false); });
+
+// reactions to what the visitor does on the page
+const idleMood = () => !hidden && !drag && !isOpen() && mood === 'calm';
+btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && idleMood()) feel('curious', 1500); });
+document.addEventListener('pointerover', (e) => {
+if (e.pointerType !== 'mouse' || !idleMood() || box.contains(e.target)) return;
+const a = e.target.closest && e.target.closest('.wa,.btn-stu');
+if (a) feel(a.matches('.wa') ? 'inLove' : 'starry', 1600);
+});
+document.addEventListener('focusin', (e) => { if (idleMood() && e.target.matches('form input,form textarea,form select')) feel('thinking', 2600); });
+document.addEventListener('submit', (e) => { if (!hidden && e.target.matches('form[data-wa]')) { feel('starry', 5000); pico.act('flip'); say('Thank you!', 3000); } });
+
+// dozes off after 30 quiet seconds, wakes when something moves
+let nap = 0;
+const awake = () => {
+if (hidden) return;
+if (mood === 'sleepy') feel('surprised', 900);
+clearTimeout(nap); nap = setTimeout(() => { if (idleMood()) feel('sleepy'); else awake(); }, 30000);
+};
+for (const t of ['pointermove', 'pointerdown', 'keydown', 'scroll']) addEventListener(t, awake, { passive: true });
+awake();
 
 // says hello once per visit
 if (!store.get('sessionStorage', 'picoHello')) setTimeout(() => {
-if (box.classList.contains('open')) return;
+if (hidden || isOpen() || drag || moved) return;
 store.set('sessionStorage', 'picoHello');
-box.classList.add('say'); feel('happy', 6500); pico.act('wave');
-setTimeout(() => box.classList.remove('say'), 6500);
+feel('happy', 6000); pico.act('wave'); say(HELLO, 5500);
+setTimeout(() => { if (!hidden && !isOpen() && !drag && !moved) { feel('winking', 3500); say('You can drag me anywhere!', 3500); } }, 6200);
 }, 1500);
 
-// celebrates when someone sends a form
-document.addEventListener('submit', (e) => { if (e.target.matches('form[data-wa]')) { feel('starry', 5000); pico.act('flip'); } });
-
-// steps aside so he never covers the footer
+// steps aside for the footer, unless the visitor chose his place
 const foot = document.querySelector('footer');
-if (foot && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { box.classList.toggle('away', e.isIntersecting); if (e.isIntersecting && box.classList.contains('open')) open(false); }, { rootMargin: '0px 0px -120px 0px' }).observe(foot);
+if (foot && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { const away = e.isIntersecting && !moved && !drag; box.classList.toggle('away', away); if (away && isOpen()) open(false); }, { rootMargin: '0px 0px -120px 0px' }).observe(foot);
 }
 }
